@@ -5,10 +5,6 @@ import { navigateTo } from "../utils/navigation.js";
 export default function ExperienceSection({ onNavigate }) {
   return (
     <section className="section experience-section" id="experience">
-      <div className="section-label">
-        <i aria-hidden="true" />
-        07 · EDUCATION &amp; EXPERIENCE
-      </div>
       <div className="section-intro">
         <h2 className="section-heading">
           Learning by

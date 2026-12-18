@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import ObservatoryNavigation from "./components/ObservatoryNavigation.jsx";
 import About from "./components/About.jsx";
 import SkillsConstellation from "./components/SkillsConstellation.jsx";
 import ProjectsSection from "./components/ProjectsSection.jsx";
@@ -46,7 +45,6 @@ function useRouteMeta(currentPath) {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => normalizePath());
-  const [roleLens, setRoleLens] = useState("all");
 
   useEffect(() => {
     const handlePopState = () => {
@@ -73,11 +71,10 @@ export default function App() {
         <CaseStudy slug={slug} onNavigate={setCurrentPath} />
       ) : (
         <main id="main-content" tabIndex={-1}>
-          <Hero onNavigate={setCurrentPath} />
-          <ObservatoryNavigation onNavigate={setCurrentPath} />
+          <Hero />
           <About />
-          <SkillsConstellation roleLens={roleLens} onChangeRoleLens={setRoleLens} />
-          <ProjectsSection onNavigate={setCurrentPath} roleLens={roleLens} onChangeRoleLens={setRoleLens} />
+          <SkillsConstellation />
+          <ProjectsSection onNavigate={setCurrentPath} />
           <GitHubObservatory />
           <AstronomySection />
           <AstronomyJournal />

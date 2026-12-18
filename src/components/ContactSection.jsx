@@ -32,10 +32,6 @@ export default function ContactSection() {
   return (
     <section className="contact-section" id="contact">
       <div className="contact-stars" aria-hidden="true" />
-      <div className="section-label">
-        <i aria-hidden="true" />
-        08 · OPEN CHANNEL
-      </div>
       <p className="contact-kicker">INTERNSHIPS · DATA ANALYTICS · SOFTWARE DEVELOPMENT</p>
       <h2>
         Let&apos;s make

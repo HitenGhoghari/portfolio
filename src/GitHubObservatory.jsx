@@ -104,10 +104,6 @@ export default function GitHubObservatory() {
 
   return (
     <section className="section observatory-section" id="observatory">
-      <div className="section-label">
-        <i aria-hidden="true" />
-        04 · DEVELOPER OBSERVATORY
-      </div>
       <div className="section-intro observatory-intro">
         <h2 className="section-heading">
           A live window

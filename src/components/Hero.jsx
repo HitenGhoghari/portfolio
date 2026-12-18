@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { ArrowDown, ArrowUpRight, FileText, Mail, Sparkles } from "lucide-react";
 import { PROFILE } from "../data/portfolio.js";
-import { navigateTo } from "../utils/navigation.js";
 
 function StarFieldCanvas({ paused }) {
   const canvasRef = useRef(null);
@@ -102,11 +100,10 @@ function StarFieldCanvas({ paused }) {
   return <canvas ref={canvasRef} className="star-canvas" aria-hidden="true" />;
 }
 
-export default function Hero({ onNavigate }) {
+export default function Hero() {
   const systemReduceMotion = useReducedMotion();
-  const [calmMode, setCalmMode] = useState(false);
   const [canHoverPointer, setCanHoverPointer] = useState(false);
-  const effectiveReduced = Boolean(systemReduceMotion || calmMode);
+  const effectiveReduced = Boolean(systemReduceMotion);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -142,11 +139,6 @@ export default function Hero({ onNavigate }) {
     pointerY.set(0);
   };
 
-  const handleNav = (event, href) => {
-    event.preventDefault();
-    navigateTo(href, onNavigate);
-  };
-
   return (
     <section
       className={`hero ${effectiveReduced ? "is-calm-motion" : ""}`}
@@ -179,12 +171,6 @@ export default function Hero({ onNavigate }) {
         />
       </div>
 
-      <div className="hero-scene-meta" aria-hidden="true">
-        <span>OBSERVATORY · 001</span>
-        <i />
-        <span>GRAVITATIONAL LENSING</span>
-      </div>
-
       <motion.div
         className="hero-content"
         initial={effectiveReduced ? false : { opacity: 0, y: 20 }}
@@ -197,7 +183,6 @@ export default function Hero({ onNavigate }) {
           <span className="eyebrow-line" aria-hidden="true" />
         </div>
 
-        <p className="hero-pretitle">PERSONAL UNIVERSE · EVENT HORIZON</p>
         <h1>
           Hiten
           <br />
@@ -213,27 +198,6 @@ export default function Hero({ onNavigate }) {
               BCA student building software interfaces and turning messy datasets into clear, statistically grounded direction.
             </p>
           </div>
-
-          <div className="hero-actions" role="group" aria-label="Primary actions">
-            <a
-              className="button button-primary"
-              href="#projects"
-              onClick={(e) => handleNav(e, "#projects")}
-            >
-              Explore my work <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <div className="hero-secondary-actions">
-              <a className="text-link" href="/resume" onClick={(e) => handleNav(e, "/resume")}>
-                <FileText size={14} aria-hidden="true" /> View resume
-              </a>
-              <a className="text-link" href="#contact" onClick={(e) => handleNav(e, "#contact")}>
-                <Mail size={14} aria-hidden="true" /> Contact me
-              </a>
-              <a className="text-link" href="#about" onClick={(e) => handleNav(e, "#about")}>
-                <ArrowDown size={14} aria-hidden="true" /> Story
-              </a>
-            </div>
-          </div>
         </div>
       </motion.div>
 
@@ -243,23 +207,6 @@ export default function Hero({ onNavigate }) {
           <span>{PROFILE.coordinates.lon}</span>
           <span className="coordinate-divider" aria-hidden="true" />
           <span>SURAT, INDIA</span>
-        </div>
-
-        {!systemReduceMotion && (
-          <button
-            type="button"
-            className="hero-motion-toggle"
-            onClick={() => setCalmMode((v) => !v)}
-            aria-pressed={calmMode}
-            title={calmMode ? "Resume subtle cosmic motion" : "Skip or calm cosmic motion"}
-          >
-            <Sparkles size={12} aria-hidden="true" />
-            {calmMode ? "Motion paused" : "Skip / calm motion"}
-          </button>
-        )}
-
-        <div className="hero-side-note" aria-hidden="true">
-          SCROLL TO EXPLORE <span />
         </div>
       </div>
     </section>

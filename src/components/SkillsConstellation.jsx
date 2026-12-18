@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { BarChart3, Code2, Database, Compass, Sparkles } from "lucide-react";
 import { SKILL_SECTORS } from "../data/skills.js";
@@ -10,42 +10,16 @@ const sectorIcons = {
   tools: Database
 };
 
-const LENS_SECTOR_MAP = {
-  all: null,
-  analyst: ["analytics", "statistics"],
-  developer: ["programming", "tools"]
-};
-
-export default function SkillsConstellation({ roleLens = "all", onChangeRoleLens }) {
+export default function SkillsConstellation() {
   const [activeSectorId, setActiveSectorId] = useState("all");
   const [selectedNodeId, setSelectedNodeId] = useState("pandas");
-
-  useEffect(() => {
-    if (roleLens === "analyst") {
-      setActiveSectorId("analytics");
-      setSelectedNodeId("pandas");
-    } else if (roleLens === "developer") {
-      setActiveSectorId("programming");
-      setSelectedNodeId("react");
-    } else {
-      setActiveSectorId("all");
-    }
-  }, [roleLens]);
 
   const visibleSectors = useMemo(() => {
     if (activeSectorId !== "all") {
       return SKILL_SECTORS.filter((s) => s.id === activeSectorId);
     }
-    const lensSectors = LENS_SECTOR_MAP[roleLens];
-    if (lensSectors) {
-      return [...SKILL_SECTORS].sort((a, b) => {
-        const aIn = lensSectors.includes(a.id) ? 0 : 1;
-        const bIn = lensSectors.includes(b.id) ? 0 : 1;
-        return aIn - bIn;
-      });
-    }
     return SKILL_SECTORS;
-  }, [activeSectorId, roleLens]);
+  }, [activeSectorId]);
 
   const allNodes = useMemo(
     () =>
@@ -75,11 +49,6 @@ export default function SkillsConstellation({ roleLens = "all", onChangeRoleLens
 
   return (
     <section className="section skills-section" id="skills">
-      <div className="section-label">
-        <i aria-hidden="true" />
-        02 · SKILLS CONSTELLATION
-      </div>
-
       <div className="section-intro">
         <h2 className="section-heading">
           Tools mapped by
@@ -90,38 +59,6 @@ export default function SkillsConstellation({ roleLens = "all", onChangeRoleLens
           No invented percentages or inflated ratings—just the languages, statistical methods, and tools I apply across coursework, internship work, and independent projects.
         </p>
       </div>
-
-      {onChangeRoleLens && (
-        <div className="role-lens-bar" role="group" aria-label="Switch portfolio role perspective">
-          <span className="role-lens-label">ROLE FOCUS</span>
-          <div className="role-lens-options">
-            <button
-              type="button"
-              aria-pressed={roleLens === "all"}
-              className={`role-lens-btn ${roleLens === "all" ? "is-active" : ""}`}
-              onClick={() => onChangeRoleLens("all")}
-            >
-              Full Universe
-            </button>
-            <button
-              type="button"
-              aria-pressed={roleLens === "analyst"}
-              className={`role-lens-btn ${roleLens === "analyst" ? "is-active" : ""}`}
-              onClick={() => onChangeRoleLens("analyst")}
-            >
-              Data Analyst
-            </button>
-            <button
-              type="button"
-              aria-pressed={roleLens === "developer"}
-              className={`role-lens-btn ${roleLens === "developer" ? "is-active" : ""}`}
-              onClick={() => onChangeRoleLens("developer")}
-            >
-              Developer
-            </button>
-          </div>
-        </div>
-      )}
 
       <div className="constellation-controls" role="tablist" aria-label="Filter skill constellation sectors">
         <button

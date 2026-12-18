@@ -36,10 +36,6 @@ export default function AstronomySection() {
     <section className="astronomy-section" id="astronomy">
       <div className="astronomy-image" aria-hidden="true" />
       <div className="astronomy-content">
-        <div className="section-label">
-          <i aria-hidden="true" />
-          05 · BEYOND THE SCREEN
-        </div>
         <p className="astronomy-kicker">PERSONAL CURIOSITY · SEPARATE FROM WORK CREDENTIALS</p>
         <h2>
           Somewhere between

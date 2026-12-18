@@ -123,10 +123,6 @@ export default function AstronomyJournal() {
 
   return (
     <section className="section astronomy-journal" id="astronomy-journal">
-      <div className="section-label">
-        <i aria-hidden="true" />
-        06 · CURIOSITY &amp; OBSERVATORY JOURNAL
-      </div>
       <div className="journal-heading-row">
         <div>
           <p className="journal-eyebrow">PERSONAL EXPLORATION ARCHIVE · NON-PROFESSIONAL HOBBY</p>

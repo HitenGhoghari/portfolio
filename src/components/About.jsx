@@ -4,10 +4,6 @@ import { CURIOSITIES, PROFILE } from "../data/portfolio.js";
 export default function About() {
   return (
     <section className="section about-section" id="about">
-      <div className="section-label">
-        <i aria-hidden="true" />
-        01 · THE OBSERVER
-      </div>
       <div className="about-grid">
         <h2 className="section-heading">
           A little curiosity
@@ -50,8 +46,8 @@ export default function About() {
           <span>DOCUMENTED CASE STUDIES</span>
         </div>
         <div>
-          <strong>120 hrs</strong>
-          <span>BACKEND INTERNSHIP · A+ (50/60)</span>
+          <strong>∞</strong>
+          <span>QUESTIONS TO EXPLORE</span>
         </div>
       </div>
     </section>

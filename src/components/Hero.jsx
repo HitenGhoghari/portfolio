@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { ArrowDown, ArrowUpRight, FileText, Mail, Sparkles } from "lucide-react";
 import { PROFILE } from "../data/portfolio.js";
 import { navigateTo } from "../utils/navigation.js";
@@ -105,7 +105,42 @@ function StarFieldCanvas({ paused }) {
 export default function Hero({ onNavigate }) {
   const systemReduceMotion = useReducedMotion();
   const [calmMode, setCalmMode] = useState(false);
+  const [canHoverPointer, setCanHoverPointer] = useState(false);
   const effectiveReduced = Boolean(systemReduceMotion || calmMode);
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 80, damping: 22 });
+  const smoothY = useSpring(pointerY, { stiffness: 80, damping: 22 });
+
+  const glowX = useTransform(smoothX, [-1, 1], [-12, 12]);
+  const glowY = useTransform(smoothY, [-1, 1], [-8, 8]);
+  const ringX = useTransform(smoothX, [-1, 1], [7, -7]);
+  const ringY = useTransform(smoothY, [-1, 1], [5, -5]);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    setCanHoverPointer(mq.matches);
+    const onChange = (e) => setCanHoverPointer(e.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  const handlePointerMove = (event) => {
+    if (effectiveReduced || !canHoverPointer) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    pointerX.set(nx);
+    pointerY.set(ny);
+  };
+
+  const handlePointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   const handleNav = (event, href) => {
     event.preventDefault();
@@ -113,7 +148,12 @@ export default function Hero({ onNavigate }) {
   };
 
   return (
-    <section className={`hero ${effectiveReduced ? "is-calm-motion" : ""}`} id="top">
+    <section
+      className={`hero ${effectiveReduced ? "is-calm-motion" : ""}`}
+      id="top"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
       <StarFieldCanvas paused={effectiveReduced} />
       <div className="cosmic-depth" aria-hidden="true" />
 
@@ -129,8 +169,14 @@ export default function Hero({ onNavigate }) {
             decoding="async"
           />
         </picture>
-        <span className="lensing-glow" />
-        <span className="photon-ring" />
+        <motion.span
+          className="lensing-glow"
+          style={effectiveReduced || !canHoverPointer ? undefined : { x: glowX, y: glowY }}
+        />
+        <motion.span
+          className="photon-ring"
+          style={effectiveReduced || !canHoverPointer ? undefined : { x: ringX, y: ringY }}
+        />
       </div>
 
       <div className="hero-scene-meta" aria-hidden="true">

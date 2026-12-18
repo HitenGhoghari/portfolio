@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Mail, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github, Mail, Maximize2, X } from "lucide-react";
+import CaseStudyInteractive from "./components/CaseStudyInteractive.jsx";
 import { PROJECTS } from "./data/projects.js";
 import { PROFILE } from "./data/portfolio.js";
 import { navigateTo } from "./utils/navigation.js";
@@ -148,6 +149,11 @@ export default function CaseStudy({ slug, onNavigate }) {
             <a className="button button-primary" href={project.repo} target="_blank" rel="noopener noreferrer">
               View source code <Github size={15} aria-hidden="true" />
             </a>
+            {project.liveUrl && (
+              <a className="button button-secondary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Visit live site <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            )}
             <a
               className="case-text-link"
               href="/resume"
@@ -221,6 +227,7 @@ export default function CaseStudy({ slug, onNavigate }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            <CaseStudyInteractive project={project} />
             <VisualEvidence project={project} onZoomChart={setZoomedChart} />
           </div>
 
@@ -248,6 +255,14 @@ export default function CaseStudy({ slug, onNavigate }) {
               Open on GitHub <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
+          {project.liveUrl && (
+            <div className="case-aside-card">
+              <span>LIVE DEPLOYMENT</span>
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Visit live site <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </div>
+          )}
           <div className="case-aside-card">
             <span>DISCUSS THIS PROJECT</span>
             <a href={`mailto:${PROFILE.email}`}>

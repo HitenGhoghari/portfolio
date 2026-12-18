@@ -2,6 +2,7 @@ export const PROJECTS = [
   {
     number: "01",
     slug: "telco-churn",
+    roleFocus: "analyst",
     type: "DATA ANALYTICS",
     title: "Telco Customer Churn",
     shortDescription:
@@ -79,6 +80,7 @@ export const PROJECTS = [
   {
     number: "02",
     slug: "mobile-games-ab",
+    roleFocus: "analyst",
     type: "EXPERIMENTAL ANALYSIS",
     title: "Mobile Games A/B Test",
     shortDescription:
@@ -135,12 +137,14 @@ export const PROJECTS = [
   {
     number: "03",
     slug: "lavanya-memories",
+    roleFocus: "developer",
     type: "WEB DEVELOPMENT",
     title: "Lavanya Memories",
     shortDescription:
       "A type-led photography and wedding films web portfolio engineered with React, Vite, Cloudinary media pipelines, and restrained motion.",
     subtitle: "Letting visual storytelling lead without sacrificing navigation clarity or responsive performance.",
     repo: "https://github.com/HitenGhoghari/lavanya_memories",
+    liveUrl: "https://lavanyamemories.vercel.app",
     stack: ["React", "Vite", "Framer Motion", "Lucide React", "Cloudinary", "CSS"],
     metric: "WEB",
     metricLabel: "photography platform",
@@ -185,6 +189,7 @@ export const PROJECTS = [
   {
     number: "04",
     slug: "travis",
+    roleFocus: "developer",
     type: "PYTHON · AI ASSISTANT",
     title: "T.R.A.V.I.S.",
     shortDescription:

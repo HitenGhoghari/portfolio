@@ -46,6 +46,7 @@ function useRouteMeta(currentPath) {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => normalizePath());
+  const [roleLens, setRoleLens] = useState("all");
 
   useEffect(() => {
     const handlePopState = () => {
@@ -75,8 +76,8 @@ export default function App() {
           <Hero onNavigate={setCurrentPath} />
           <ObservatoryNavigation onNavigate={setCurrentPath} />
           <About />
-          <SkillsConstellation />
-          <ProjectsSection onNavigate={setCurrentPath} />
+          <SkillsConstellation roleLens={roleLens} onChangeRoleLens={setRoleLens} />
+          <ProjectsSection onNavigate={setCurrentPath} roleLens={roleLens} onChangeRoleLens={setRoleLens} />
           <GitHubObservatory />
           <AstronomySection />
           <AstronomyJournal />

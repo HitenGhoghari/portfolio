@@ -112,8 +112,6 @@ export default function Hero() {
 
   const glowX = useTransform(smoothX, [-1, 1], [-12, 12]);
   const glowY = useTransform(smoothY, [-1, 1], [-8, 8]);
-  const ringX = useTransform(smoothX, [-1, 1], [7, -7]);
-  const ringY = useTransform(smoothY, [-1, 1], [5, -5]);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
@@ -164,10 +162,6 @@ export default function Hero() {
         <motion.span
           className="lensing-glow"
           style={effectiveReduced || !canHoverPointer ? undefined : { x: glowX, y: glowY }}
-        />
-        <motion.span
-          className="photon-ring"
-          style={effectiveReduced || !canHoverPointer ? undefined : { x: ringX, y: ringY }}
         />
       </div>
 

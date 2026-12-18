@@ -476,23 +476,11 @@ main[id] {
   z-index: 1;
   width: min(44vw, 620px);
   aspect-ratio: 1;
-  left: 64%;
+  left: 68%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, transparent 42%, rgba(217, 183, 122, 0.05) 49%, transparent 60%);
-}
-
-.photon-ring {
-  position: absolute;
-  z-index: 1;
-  width: min(23vw, 310px);
-  aspect-ratio: 1;
-  left: 64%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(217, 183, 122, 0.11);
+  background: radial-gradient(circle, transparent 42%, rgba(217, 183, 122, 0.06) 49%, transparent 62%);
 }
 
 .hero-scene-meta {
@@ -4500,38 +4488,40 @@ main[id] {
     max-height: calc(100svh - 96px);
   }
 
-  /* Intentional Mobile Hero Composition: Black hole framed cleanly above typography */
+  /* Intentional Mobile Hero Composition: Full-bleed Gargantua vista above editorial typography */
   .hero {
-    min-height: auto;
-    padding: 84px 6% 52px;
+    min-height: 100svh;
+    padding: 74px 6% 42px;
     justify-content: flex-start;
   }
 
   .hero-cosmos {
     position: relative;
     inset: auto;
-    width: 100%;
-    height: clamp(220px, 52vw, 300px);
-    margin: 4px 0 18px;
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 56%, transparent 98%);
-    mask-image: radial-gradient(ellipse at center, #000 56%, transparent 98%);
+    width: calc(100% + 13.6%);
+    height: clamp(290px, 76vw, 390px);
+    margin: 0 -6.8% 12px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 74%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 74%, transparent 100%);
   }
 
   .hero-cosmos img {
-    object-fit: contain;
-    object-position: center center;
+    object-fit: cover;
+    object-position: 68% 49%;
     transform: none;
     animation: none;
   }
 
   .hero-cosmos::after {
-    background: linear-gradient(180deg, transparent 58%, var(--bg-void) 100%);
+    background:
+      linear-gradient(180deg, rgba(5, 6, 9, 0.35) 0%, transparent 24%, transparent 62%, var(--bg-void) 100%),
+      linear-gradient(90deg, rgba(5, 6, 9, 0.24) 0%, transparent 16%, transparent 84%, rgba(5, 6, 9, 0.24) 100%);
   }
 
-  .lensing-glow,
-  .photon-ring {
+  .lensing-glow {
     left: 50%;
-    width: 64vw;
+    top: 49%;
+    width: 68vw;
   }
 
   .hero-scene-meta {

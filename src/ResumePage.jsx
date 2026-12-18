@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Box, Download, FileText } from "lucide-react";
+import { ArrowUpRight, Download, FileText, Sparkles } from "lucide-react";
 import { PROFILE } from "./data/portfolio.js";
 import ResumeSpatial5D from "./components/ResumeSpatial5D.jsx";
 
@@ -23,7 +23,7 @@ export default function ResumePage({ onNavigate }) {
         </div>
       </section>
 
-      <section className="resume-workspace" aria-label="Resume document and 5D summary">
+      <section className="resume-workspace" aria-label="Resume document and visual view">
         <div className="resume-view-bar">
           <div className="resume-view-tabs" role="tablist" aria-label="Choose resume view">
             <button
@@ -38,11 +38,11 @@ export default function ResumePage({ onNavigate }) {
             <button
               type="button"
               role="tab"
-              aria-selected={viewMode === "summary"}
-              className={`resume-view-tab ${viewMode === "summary" ? "is-active" : ""}`}
-              onClick={() => setViewMode("summary")}
+              aria-selected={viewMode === "visual"}
+              className={`resume-view-tab ${viewMode === "visual" ? "is-active" : ""}`}
+              onClick={() => setViewMode("visual")}
             >
-              <Box size={14} aria-hidden="true" /> 5D Spatial Summary
+              <Sparkles size={14} aria-hidden="true" /> Visual
             </button>
           </div>
           <span className="resume-doc-label">HITEN-GHOGHARI-RESUME.PDF</span>
@@ -58,7 +58,7 @@ export default function ResumePage({ onNavigate }) {
               <a href={PROFILE.resumePdf} target="_blank" rel="noopener noreferrer">
                 open the PDF directly
               </a>{" "}
-              or switch to <strong>5D Spatial Summary</strong> above.
+              or switch to <strong>Visual</strong> above.
             </p>
           </div>
         ) : (

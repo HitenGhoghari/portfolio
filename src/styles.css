@@ -3821,14 +3821,14 @@ main[id] {
 
 .spatial-toolkit-grid {
   display: grid;
-  gap: 10px;
-  padding-top: 6px;
+  gap: 14px;
+  padding-top: 4px;
 }
 
 .spatial-toolkit-group {
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .spatial-toolkit-group strong {
@@ -3836,6 +3836,31 @@ main[id] {
   color: var(--text-primary);
   font-size: 12px;
   font-family: var(--mono);
+}
+
+.visual-stat-pills,
+.visual-skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.visual-stat-pills span {
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(217, 183, 122, 0.08);
+  color: var(--text-primary);
+  font: 500 11px/1.2 var(--mono);
+}
+
+.visual-skill-chips span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font: 400 11px/1.2 var(--mono);
 }
 
 .spatial-epoch-note {

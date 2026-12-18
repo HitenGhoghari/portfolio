@@ -4488,11 +4488,11 @@ main[id] {
     max-height: calc(100svh - 96px);
   }
 
-  /* Unified Mobile Hero: Full-screen 100svh cosmos, upper-middle typography, Gargantua centered in lower sky */
+  /* Mobile Hero: Full-screen 100svh top-down vortex backdrop + lower-middle typography */
   .hero {
     min-height: 100svh;
-    padding: 96px 6% 32px;
-    justify-content: space-between;
+    padding: 84px 6% 32px;
+    justify-content: flex-end;
   }
 
   .hero-cosmos {
@@ -4509,35 +4509,34 @@ main[id] {
 
   .hero-cosmos picture {
     position: absolute;
-    inset: 30% 0 0 0;
+    inset: 0;
     width: 100%;
-    height: 70%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 76%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 76%, transparent 100%);
+    height: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
   }
 
   .hero-cosmos img {
     object-fit: cover;
-    object-position: 63% 54%;
+    object-position: center 22%;
     transform: none;
     animation: none;
   }
 
   .hero-cosmos::after {
     background:
-      linear-gradient(180deg, var(--bg-void) 0%, rgba(5, 6, 9, 0.78) 34%, rgba(5, 6, 9, 0.12) 56%, rgba(5, 6, 9, 0.18) 82%, var(--bg-void) 100%),
-      linear-gradient(90deg, rgba(5, 6, 9, 0.22) 0%, transparent 15%, transparent 85%, rgba(5, 6, 9, 0.22) 100%);
+      linear-gradient(180deg, rgba(5, 6, 9, 0.35) 0%, transparent 16%, transparent 48%, rgba(5, 6, 9, 0.72) 72%, var(--bg-void) 100%);
   }
 
   .lensing-glow {
     left: 50%;
-    top: 66%;
-    width: 76vw;
+    top: 34%;
+    width: 72vw;
   }
 
   .hero-content {
-    margin-top: clamp(14px, 4vh, 42px);
-    margin-bottom: 0;
+    margin-top: auto;
+    margin-bottom: 24px;
   }
 
   .hero-scene-meta {

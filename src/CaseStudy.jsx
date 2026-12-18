@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github, Mail, Maximize2, X } from "lucide-react";
 import CaseStudyInteractive from "./components/CaseStudyInteractive.jsx";
@@ -323,42 +324,46 @@ export default function CaseStudy({ slug, onNavigate }) {
         </div>
       </section>
 
-      <AnimatePresence>
-        {zoomedChart && (
-          <motion.div
-            className="lightbox-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onMouseDown={(e) => {
-              if (e.target === e.currentTarget) setZoomedChart(null);
-            }}
-          >
-            <motion.div
-              className="lightbox-dialog"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="chart-lightbox-title"
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-            >
-              <div className="lightbox-header">
-                <div>
-                  <span id="chart-lightbox-title">{zoomedChart.title}</span>
-                  <small>{zoomedChart.caption}</small>
-                </div>
-                <button type="button" onClick={() => setZoomedChart(null)} aria-label="Close chart preview">
-                  <X size={18} aria-hidden="true" />
-                </button>
-              </div>
-              <div className="lightbox-body">
-                <img src={zoomedChart.src} alt={`${zoomedChart.title} — ${zoomedChart.caption}`} />
-              </div>
-            </motion.div>
-          </motion.div>
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {zoomedChart && (
+              <motion.div
+                className="lightbox-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onMouseDown={(e) => {
+                  if (e.target === e.currentTarget) setZoomedChart(null);
+                }}
+              >
+                <motion.div
+                  className="lightbox-dialog"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="chart-lightbox-title"
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                >
+                  <div className="lightbox-header">
+                    <div>
+                      <span id="chart-lightbox-title">{zoomedChart.title}</span>
+                      <small>{zoomedChart.caption}</small>
+                    </div>
+                    <button type="button" onClick={() => setZoomedChart(null)} aria-label="Close chart preview">
+                      <X size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="lightbox-body">
+                    <img src={zoomedChart.src} alt={`${zoomedChart.title} — ${zoomedChart.caption}`} />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </main>
   );
 }

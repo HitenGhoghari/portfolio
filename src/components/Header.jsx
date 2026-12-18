@@ -160,6 +160,8 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
               <Search size={18} aria-hidden="true" />
               <input
                 ref={inputRef}
+                id="command-palette-search"
+                name="commandSearch"
                 type="text"
                 role="combobox"
                 aria-expanded="true"

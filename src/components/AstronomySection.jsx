@@ -5,6 +5,7 @@ const FIELD_NOTES = [
   {
     id: "doppler",
     number: "01",
+    shortLabel: "Doppler Beaming",
     title: "Relativistic Doppler Beaming",
     summary:
       "Notice how the left side of a spinning accretion disk glows brighter than the right: plasma orbiting toward the observer at relativistic speeds experiences Doppler beaming, concentrating its light forward."
@@ -12,6 +13,7 @@ const FIELD_NOTES = [
   {
     id: "lensing",
     number: "02",
+    shortLabel: "Photon Sphere",
     title: "Photon Sphere & Lensed Halo",
     summary:
       "Light from the far side of the accretion disk cannot travel in a straight line past an event horizon—gravity bends rays over and under the shadow, producing the upper and lower arches seen in Gargantua-style simulations."
@@ -19,6 +21,7 @@ const FIELD_NOTES = [
   {
     id: "eht",
     number: "03",
+    shortLabel: "EHT Imaging",
     title: "From Equations to Direct Observation",
     summary:
       "Using Earth-scale Very Long Baseline Interferometry, the Event Horizon Telescope collaboration turned century-old predictions of general relativity into direct radio images of M87* and Sagittarius A*."
@@ -58,7 +61,7 @@ export default function AstronomySection() {
                 className={`note-tab ${activeNote === note.id ? "is-active" : ""}`}
                 onClick={() => setActiveNote(note.id)}
               >
-                <span>{note.number}</span> {note.title.split(" ")[0]}
+                <span>{note.number}</span> {note.shortLabel}
               </button>
             ))}
           </div>

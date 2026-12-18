@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -166,6 +167,8 @@ export default function AstronomyJournal() {
             <form className="journal-search" onSubmit={submitSearch}>
               <Search size={15} aria-hidden="true" />
               <input
+                id="nasa-archive-search"
+                name="nasaQuery"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="e.g. James Webb, Sagittarius A*"
@@ -297,54 +300,58 @@ export default function AstronomyJournal() {
         </a>
       </div>
 
-      <AnimatePresence>
-        {selectedRecord && (
-          <motion.div
-            className="lightbox-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onMouseDown={(e) => {
-              if (e.target === e.currentTarget) setSelectedRecord(null);
-            }}
-          >
-            <motion.div
-              className="lightbox-dialog nasa-dialog"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="nasa-modal-title"
-              initial={{ opacity: 0, y: 12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="lightbox-header">
-                <div>
-                  <span id="nasa-modal-title">{selectedRecord.title}</span>
-                  <small>
-                    {selectedRecord.center} · {safeYear(selectedRecord.date)} · CREDIT: {selectedRecord.credit}
-                  </small>
-                </div>
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  onClick={() => setSelectedRecord(null)}
-                  aria-label="Close NASA image details"
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedRecord && (
+              <motion.div
+                className="lightbox-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onMouseDown={(e) => {
+                  if (e.target === e.currentTarget) setSelectedRecord(null);
+                }}
+              >
+                <motion.div
+                  className="lightbox-dialog nasa-dialog"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="nasa-modal-title"
+                  initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                  transition={{ duration: 0.2 }}
                 >
-                  <X size={18} aria-hidden="true" />
-                </button>
-              </div>
-              <div className="lightbox-body nasa-modal-body">
-                <img src={selectedRecord.image} alt={selectedRecord.title} />
-                <p>{selectedRecord.description}</p>
-                <a className="button button-primary" href={selectedRecord.url} target="_blank" rel="noopener noreferrer">
-                  Open full NASA record <ExternalLink size={15} aria-hidden="true" />
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
+                  <div className="lightbox-header">
+                    <div>
+                      <span id="nasa-modal-title">{selectedRecord.title}</span>
+                      <small>
+                        {selectedRecord.center} · {safeYear(selectedRecord.date)} · CREDIT: {selectedRecord.credit}
+                      </small>
+                    </div>
+                    <button
+                      ref={closeBtnRef}
+                      type="button"
+                      onClick={() => setSelectedRecord(null)}
+                      aria-label="Close NASA image details"
+                    >
+                      <X size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="lightbox-body nasa-modal-body">
+                    <img src={selectedRecord.image} alt={selectedRecord.title} />
+                    <p>{selectedRecord.description}</p>
+                    <a className="button button-primary" href={selectedRecord.url} target="_blank" rel="noopener noreferrer">
+                      Open full NASA record <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

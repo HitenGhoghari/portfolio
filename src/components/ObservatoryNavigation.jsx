@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ORBITAL_DESTINATIONS } from "../data/portfolio.js";
 import { navigateTo } from "../utils/navigation.js";
 
 function orbitalPosition(angleDeg) {
   const rad = (angleDeg * Math.PI) / 180;
-  // Elliptical orbit kept safely within [14%..86%] horizontally and [10%..90%] vertically so tablet cards never clip.
   const x = 50 + Math.cos(rad) * 35;
   const y = 50 + Math.sin(rad) * 40;
   return { x: `${x.toFixed(1)}%`, y: `${y.toFixed(1)}%` };
@@ -14,31 +13,33 @@ function orbitalPosition(angleDeg) {
 export default function ObservatoryNavigation({ onNavigate }) {
   const [activeDestination, setActiveDestination] = useState("about");
   const [hasInteracted, setHasInteracted] = useState(false);
+  const manualLockUntilRef = useRef(0);
 
   useEffect(() => {
     const targets = ORBITAL_DESTINATIONS.map((d) => document.getElementById(d.id)).filter(Boolean);
-    if (!targets.length || !("IntersectionObserver" in window)) return;
+    if (!targets.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActiveDestination(visible[0].target.id);
-      },
-      {
-        root: null,
-        rootMargin: "-28% 0px -48% 0px",
-        threshold: [0, 0.15, 0.35, 0.6]
+    const updateActiveFromScroll = () => {
+      if (Date.now() < manualLockUntilRef.current) return;
+      const triggerY = window.innerHeight * 0.35;
+      let currentId = targets[0].id;
+      for (const el of targets) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          currentId = el.id;
+        }
       }
-    );
+      setActiveDestination(currentId);
+    };
 
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    updateActiveFromScroll();
+    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveFromScroll);
   }, []);
 
   const handleSelect = (event, id) => {
     event.preventDefault();
+    manualLockUntilRef.current = Date.now() + 900;
     setActiveDestination(id);
     setHasInteracted(true);
     navigateTo(`#${id}`, onNavigate);
@@ -77,7 +78,9 @@ export default function ObservatoryNavigation({ onNavigate }) {
           <strong>
             EH<span>.</span>
           </strong>
-          <span className="orbital-hub-caption">{activeObj.number} · {activeObj.title.toUpperCase()}</span>
+          <span className="orbital-hub-caption">
+            {activeObj.number} · {activeObj.title.toUpperCase()}
+          </span>
           <i />
         </div>
 

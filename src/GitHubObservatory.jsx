@@ -212,6 +212,8 @@ export default function GitHubObservatory() {
               <div className="repo-search-wrap">
                 <Code2 size={15} aria-hidden="true" />
                 <input
+                  id="github-repo-filter"
+                  name="repoFilter"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Filter repositories by name, language, or note…"
@@ -221,6 +223,8 @@ export default function GitHubObservatory() {
               <label className="repo-sort-label">
                 SORT
                 <select
+                  id="github-repo-sort"
+                  name="repoSort"
                   value={sort}
                   onChange={(event) => setSort(event.target.value)}
                   aria-label="Sort repositories"

@@ -1199,7 +1199,7 @@ main[id] {
 
 .constellation-sky {
   position: relative;
-  min-height: 440px;
+  min-height: 490px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background:
@@ -1260,10 +1260,10 @@ main[id] {
   pointer-events: none;
 }
 
-.q-tl { left: 16px; top: 14px; }
-.q-tr { right: 16px; top: 14px; }
-.q-bl { left: 16px; bottom: 14px; }
-.q-br { right: 16px; bottom: 14px; }
+.q-tl { left: 16px; top: 12px; }
+.q-tr { right: 16px; top: 12px; }
+.q-bl { left: 16px; bottom: 10px; }
+.q-br { right: 16px; bottom: 10px; }
 
 .star-node {
   position: absolute;
@@ -4352,6 +4352,22 @@ main[id] {
 
   .ab-stat-pills {
     flex-direction: column;
+  }
+
+  .case-study-link,
+  .case-live-inline,
+  .archive-footer a,
+  .journal-feature-caption a,
+  .journal-source-footer a,
+  .site-footer a,
+  .lab-tab,
+  .constellation-tab,
+  .role-lens-btn,
+  .note-tab,
+  .skill-chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 

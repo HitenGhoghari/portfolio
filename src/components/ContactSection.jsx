@@ -31,33 +31,38 @@ export default function ContactSection() {
 
   return (
     <section className="contact-section" id="contact">
-      <div className="contact-stars" aria-hidden="true" />
-      <p className="contact-kicker">INTERNSHIPS · DATA ANALYTICS · SOFTWARE DEVELOPMENT</p>
-      <h2>
-        Let&apos;s make
-        <br />
-        <em>something matter.</em>
-      </h2>
-      <p className="contact-note">
-        No middleman forms—reach out directly by email or connect on GitHub and LinkedIn.
-      </p>
+      <div className="contact-stars" aria-hidden="true">
+        <img src="/images/contact-cosmos.jpg" alt="" loading="lazy" decoding="async" />
+      </div>
 
-      <div className="contact-actions">
-        <a className="button button-primary" href={`mailto:${PROFILE.email}`}>
-          <Mail size={16} aria-hidden="true" />
-          Email {PROFILE.email}
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+      <div className="contact-content">
+        <p className="contact-kicker">INTERNSHIPS · DATA ANALYTICS · SOFTWARE DEVELOPMENT</p>
+        <h2>
+          Let&apos;s make
+          <br />
+          <em>something matter.</em>
+        </h2>
+        <p className="contact-note">
+          No middleman forms—reach out directly by email or connect on GitHub and LinkedIn.
+        </p>
 
-        <button
-          type="button"
-          className={`button button-secondary ${copied ? "is-copied" : ""}`}
-          onClick={handleCopy}
-          aria-live="polite"
-        >
-          {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-          {copied ? "Email copied to clipboard" : "Copy email address"}
-        </button>
+        <div className="contact-actions">
+          <a className="button button-primary" href={`mailto:${PROFILE.email}`}>
+            <Mail size={16} aria-hidden="true" />
+            Email {PROFILE.email}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            className={`button button-secondary ${copied ? "is-copied" : ""}`}
+            onClick={handleCopy}
+            aria-live="polite"
+          >
+            {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+            {copied ? "Email copied to clipboard" : "Copy email address"}
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -2578,13 +2578,42 @@ main[id] {
 
 .contact-stars {
   position: absolute;
-  right: 6%;
-  top: 8%;
-  width: 380px;
-  height: 380px;
-  border: 1px solid rgba(217, 183, 122, 0.12);
+  right: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(290px, 31vw, 420px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(217, 183, 122, 0.24);
   border-radius: 50%;
+  overflow: hidden;
   pointer-events: none;
+  box-shadow:
+    0 0 0 28px rgba(130, 155, 197, 0.03),
+    0 0 60px rgba(217, 183, 122, 0.06);
+}
+
+.contact-stars img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.78;
+  filter: saturate(0.92) contrast(1.06);
+}
+
+.contact-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 42%, rgba(5, 6, 9, 0.65) 78%, var(--bg-void) 100%);
+}
+
+.contact-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
 }
 
 .contact-kicker {
@@ -4355,6 +4384,12 @@ main[id] {
     padding: 0 5%;
   }
 
+  .contact-stars {
+    width: 260px;
+    right: 3%;
+    opacity: 0.52;
+  }
+
   .nav-links {
     gap: 12px;
     font-size: 11px;
@@ -4766,6 +4801,18 @@ main[id] {
   .contact-actions,
   .contact-actions .button {
     width: 100%;
+  }
+
+  .contact-section {
+    padding-top: 112px;
+  }
+
+  .contact-stars {
+    right: -42px;
+    top: 22px;
+    transform: none;
+    width: 196px;
+    opacity: 0.42;
   }
 
   .case-pager-card.is-next {

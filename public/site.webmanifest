@@ -1,0 +1,16 @@
+{
+  "name": "EVENT HORIZON — Hiten Ghoghari",
+  "short_name": "EVENT HORIZON",
+  "description": "Personal portfolio of Hiten Ghoghari — Developer & Data Analyst.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050609",
+  "theme_color": "#050609",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

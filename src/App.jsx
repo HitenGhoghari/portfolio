@@ -49,6 +49,32 @@ function useRouteMeta(route) {
     document.title = title;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", description);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", title);
+
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", description);
+
+    const normalizedRoute =
+      route.view === "home"
+        ? "/"
+        : route.view === "resume"
+          ? "/resume"
+          : route.view === "case-study" && route.slug
+            ? `/projects/${route.slug}`
+            : null;
+
+    if (normalizedRoute) {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        const origin = new URL(canonical.getAttribute("href")).origin;
+        const pageUrl = `${origin}${normalizedRoute}`;
+        canonical.setAttribute("href", pageUrl);
+        const ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute("content", pageUrl);
+      }
+    }
   }, [route.view, route.slug]);
 }
 

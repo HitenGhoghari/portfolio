@@ -1,0 +1,30 @@
+# EVENT HORIZON — Hiten Ghoghari
+
+> Personal portfolio and project observatory of Hiten Ghoghari, a BCA student, Developer, and Data Analyst based in Surat, Gujarat, India.
+
+## Profile
+- **Name:** Hiten Ghoghari
+- **Role:** Developer | Data Analyst
+- **Location:** Surat, Gujarat, India
+- **Email:** hitenghoghari@gmail.com
+- **GitHub:** https://github.com/HitenGhoghari
+- **LinkedIn:** https://www.linkedin.com/in/hitenghoghari/
+- **Authoritative Resume PDF:** /resume.pdf
+
+## Education & Experience
+- **Bachelor of Computer Applications (BCA):** C.K. Pithawalla College of Engineering & Technology, Surat (Expected graduation: 2027 · CGPA: 7.11 / 10 through Semester 4)
+- **Backend Development Intern:** CareerSahi EdTech Pvt. Ltd. (February – March 2026 · 120 internship hours · A+ assessment, 50/60)
+
+## Technical Skills
+- **Data & Analytics:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Exploratory Data Analysis, Data Visualization
+- **Statistics:** Descriptive Statistics, Probability, Hypothesis Testing, Z-test, T-test, Chi-square, ANOVA, Correlation, Confidence Intervals, Central Limit Theorem
+- **Programming:** Python, C, C++, Java, JavaScript, HTML, CSS
+- **Databases & Tools:** SQL, SQLite, Jupyter Notebook, Git, GitHub, VS Code
+
+## Routes & Content
+- [Portfolio Home](/): Overview, Skills Constellation, Featured Case Studies, GitHub Observatory, Astronomy Journal, Education & Experience timeline, and Contact.
+- [Resume](/resume): Responsive PDF preview (`resume.pdf` download + interactive Visual summary).
+- [Project 01 — Telco Customer Churn Analysis](/projects/telco-churn): Exploratory analysis & Chi-square / Welch's t-tests on 7,043 customer records (26.5% churn rate, 5 retention recommendations). Repo: https://github.com/HitenGhoghari/telco-churn-analysissss
+- [Project 02 — Mobile Games A/B Test](/projects/mobile-games-ab): Experimental evaluation of 90,189 Cookie Cats players comparing level 30 vs. level 40 gate placement (−0.82 pp 7-day retention delta, p = 0.0016, supporting level 30). Repo: https://github.com/HitenGhoghari/mobile-games-a-b-testing
+- [Project 03 — Lavanya Memories](/projects/lavanya-memories): Editorial photography and wedding films web portfolio built with React, Vite, Cloudinary, and Motion. Repo: https://github.com/HitenGhoghari/lavanya_memories · Live: https://lavanyamemories.vercel.app
+- [Project 04 — T.R.A.V.I.S.](/projects/travis): Modular Python voice assistant (v2.0) featuring offline faster-whisper STT, Kokoro/Piper TTS, Groq LLM routing, 3-layer local memory, and 88 command skills across 11 modules. Repo: https://github.com/HitenGhoghari/TRAVIS-1

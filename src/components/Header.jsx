@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, CornerDownLeft, ExternalLink, Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, Command, CornerDownLeft, ExternalLink, Menu, Search, X } from "lucide-react";
 import { PROFILE } from "../data/portfolio.js";
 import { navigateTo } from "../utils/navigation.js";
 
@@ -341,7 +341,10 @@ export default function Header({ currentPath, onNavigate }) {
           >
             <Search size={13} aria-hidden="true" />
             <span>Search</span>
-            <kbd>⌘K</kbd>
+            <kbd className="nav-command-kbd" aria-hidden="true">
+              <Command size={10} strokeWidth={2} />
+              <span>K</span>
+            </kbd>
           </button>
           <a
             className="nav-contact"

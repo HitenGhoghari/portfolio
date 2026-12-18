@@ -196,6 +196,8 @@ main[id] {
   background: rgba(17, 24, 39, 0.65);
   color: var(--text-secondary);
   font: 400 11px/1 var(--mono);
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -209,12 +211,16 @@ main[id] {
 .nav-command kbd,
 .command-footer kbd,
 .inline-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font: 500 10px/1 var(--mono);
   color: var(--text-secondary);
   border: 1px solid rgba(130, 155, 197, 0.26);
   background: rgba(13, 18, 32, 0.85);
   padding: 3px 6px;
   border-radius: 3px;
+  white-space: nowrap;
 }
 
 .nav-contact {
@@ -3232,15 +3238,8 @@ main[id] {
 }
 
 .resume-hero {
-  padding: 68px 9% 54px;
+  padding: 58px 9% 46px;
   border-bottom: 1px solid var(--line);
-}
-
-.resume-kicker {
-  margin: 34px 0 12px;
-  color: var(--blue);
-  font: 500 11px/1.2 var(--mono);
-  letter-spacing: 0.16em;
 }
 
 .resume-hero h1 {
@@ -3250,7 +3249,7 @@ main[id] {
 
 .resume-summary {
   max-width: 650px;
-  margin: 20px 0 0;
+  margin: 18px 0 0;
   color: var(--text-secondary);
   font-size: 16px;
   line-height: 1.75;
@@ -3260,22 +3259,61 @@ main[id] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 26px;
 }
 
-.resume-copy-btn {
-  background: transparent;
-  border: 0;
+.resume-workspace {
+  padding: 36px 9% 64px;
+}
+
+.resume-view-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.resume-view-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resume-view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--mono);
   cursor: pointer;
-  padding: 0 6px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.resume-view-tab:hover,
+.resume-view-tab.is-active {
+  color: var(--text-primary);
+  border-color: var(--gold);
+  background: rgba(217, 183, 122, 0.1);
+}
+
+.resume-doc-label {
+  color: var(--text-muted);
+  font: 400 11px/1.2 var(--mono);
 }
 
 .resume-quick-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  margin: 38px 9% 0;
+  margin: 0 0 24px;
   background: var(--line);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -4000,15 +4038,8 @@ main[id] {
     position: static;
   }
 
-  .resume-quick-facts,
-  .resume-contact-line {
-    margin-left: 6%;
-    margin-right: 6%;
-  }
-
   .resume-hero,
-  .resume-structured,
-  .resume-viewer-section {
+  .resume-workspace {
     padding-left: 6%;
     padding-right: 6%;
   }
@@ -4341,6 +4372,15 @@ main[id] {
   .resume-entry-top {
     flex-direction: column;
     gap: 4px;
+  }
+
+  .resume-view-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .resume-view-tab {
+    min-height: 44px;
   }
 
   .resume-viewer {

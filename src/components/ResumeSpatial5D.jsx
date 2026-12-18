@@ -208,16 +208,16 @@ export default function ResumeSpatial5D({ onNavigate }) {
           </div>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.aside
-            key={activeNode.id}
-            className="spatial-inspector"
-            aria-live="polite"
-            initial={systemReduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={systemReduceMotion ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2 }}
-          >
+        <div className="spatial-inspector-wrap" aria-live="polite">
+          <AnimatePresence mode="wait">
+            <motion.aside
+              key={activeNode.id}
+              className="spatial-inspector"
+              initial={systemReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={systemReduceMotion ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
             <div className="spatial-inspector-meta">
               <span>{activeNode.category}</span>
             </div>
@@ -285,6 +285,7 @@ export default function ResumeSpatial5D({ onNavigate }) {
             )}
           </motion.aside>
         </AnimatePresence>
+        </div>
       </div>
     </div>
   );

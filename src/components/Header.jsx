@@ -11,6 +11,7 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
   const resultsRef = useRef(null);
   const dialogRef = useRef(null);
   const lastFocusedRef = useRef(null);
+  const closedByCommandRef = useRef(false);
 
   const homePrefix = currentPath === "/" ? "" : "/";
 
@@ -28,7 +29,7 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
       { label: "Astronomy", detail: "Personal interest beyond the screen", href: `${homePrefix}#astronomy`, keywords: "space astronomy hobby black holes astrophysics" },
       { label: "Astronomy journal", detail: "Live NASA image archive explorer", href: `${homePrefix}#astronomy-journal`, keywords: "journal discovery nasa archive space" },
       { label: "Experience & education", detail: "BCA, CareerSahi internship & certifications", href: `${homePrefix}#experience`, keywords: "education bca internship experience careersahi certifications" },
-      { label: "Resume", detail: "Recruiter view & PDF download", href: "/resume", keywords: "cv pdf download curriculum vitae resume" },
+      { label: "Resume", detail: "PDF preview & visual summary", href: "/resume", keywords: "cv pdf download curriculum vitae resume visual" },
       { label: "Contact", detail: "Copy email or start a conversation", href: `${homePrefix}#contact`, keywords: "contact email hiten" },
       { label: "GitHub profile", detail: "Open @HitenGhoghari on GitHub", href: PROFILE.github, external: true, keywords: "github source repositories external" },
       { label: "LinkedIn profile", detail: "Open Hiten Ghoghari on LinkedIn", href: PROFILE.linkedin, external: true, keywords: "linkedin professional external" },
@@ -46,7 +47,12 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
 
   const executeCommand = (item) => {
     if (!item) return;
+    closedByCommandRef.current = true;
     onClose();
+    if (item.href.startsWith("mailto:")) {
+      window.location.href = item.href;
+      return;
+    }
     if (item.external) {
       window.open(item.href, "_blank", "noopener,noreferrer");
       return;
@@ -56,16 +62,17 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
 
   useEffect(() => {
     if (open) {
+      closedByCommandRef.current = false;
       lastFocusedRef.current = document.activeElement;
       setQuery("");
       setActive(0);
       const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
       return () => window.clearTimeout(timer);
     }
-    if (lastFocusedRef.current && typeof lastFocusedRef.current.focus === "function") {
+    if (!closedByCommandRef.current && lastFocusedRef.current && typeof lastFocusedRef.current.focus === "function") {
       lastFocusedRef.current.focus();
-      lastFocusedRef.current = null;
     }
+    lastFocusedRef.current = null;
   }, [open]);
 
   useEffect(() => {
@@ -90,6 +97,10 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
         return;
       }
       if (event.key === "Enter") {
+        const activeEl = document.activeElement;
+        const isInputOrOption =
+          activeEl === inputRef.current || resultsRef.current?.contains(activeEl);
+        if (!isInputOrOption) return;
         event.preventDefault();
         event.stopPropagation();
         executeCommand(filtered[active]);
@@ -97,7 +108,7 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
       }
       if (event.key === "Tab" && dialogRef.current) {
         const focusables = dialogRef.current.querySelectorAll(
-          'input, button, a[href], [tabindex]:not([tabindex="-1"])'
+          'input, button:not([tabindex="-1"]), a[href], [tabindex]:not([tabindex="-1"])'
         );
         if (!focusables.length) return;
         const first = focusables[0];
@@ -179,7 +190,12 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
                 placeholder="Jump to section, project, or resume…"
                 aria-label="Search commands"
               />
-              <button type="button" className="command-close-btn" onClick={onClose} aria-label="Close command palette">
+              <button
+                type="button"
+                className="command-close-btn"
+                onClick={onClose}
+                aria-label="Esc — close command palette"
+              >
                 ESC
               </button>
             </div>
@@ -196,6 +212,7 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
                   <button
                     type="button"
                     role="option"
+                    tabIndex={-1}
                     aria-selected={active === index}
                     className={`command-result ${active === index ? "is-active" : ""}`}
                     key={item.label}

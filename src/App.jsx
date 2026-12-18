@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -14,76 +14,113 @@ import Footer from "./components/Footer.jsx";
 import CaseStudy from "./CaseStudy.jsx";
 import ResumePage from "./ResumePage.jsx";
 import { PROJECTS } from "./data/projects.js";
-import { normalizePath } from "./utils/navigation.js";
+import { normalizePath, navigateTo } from "./utils/navigation.js";
 
-function useRouteMeta(currentPath) {
+function matchRoute(currentPath) {
+  if (currentPath === "/") return { view: "home" };
+  if (currentPath === "/resume") return { view: "resume" };
+  const projectMatch = currentPath.match(/^\/projects\/([^/]+)$/);
+  if (projectMatch) return { view: "case-study", slug: projectMatch[1] };
+  return { view: "not-found" };
+}
+
+function useRouteMeta(route) {
   useEffect(() => {
     let title = "Hiten Ghoghari — Developer + Data Analyst | EVENT HORIZON";
     let description =
       "Hiten Ghoghari — Developer & Data Analyst. Explore data analytics and software case studies, interactive skills constellation, experience, and resume.";
 
-    if (currentPath === "/resume") {
+    if (route.view === "resume") {
       title = "Resume — Hiten Ghoghari | Developer + Data Analyst";
       description =
         "Resume preview and PDF download for Hiten Ghoghari: BCA student, Backend Development Intern (CareerSahi EdTech), Python, Pandas, Statistics, React, and SQL.";
-    } else if (currentPath.startsWith("/projects/")) {
-      const slug = currentPath.split("/")[2];
-      const project = PROJECTS.find((p) => p.slug === slug);
+    } else if (route.view === "case-study") {
+      const project = PROJECTS.find((p) => p.slug === route.slug);
       if (project) {
         title = `${project.title} — Case Study | Hiten Ghoghari`;
         description = project.shortDescription;
       } else {
         title = "Project Not Found | EVENT HORIZON";
       }
+    } else if (route.view === "not-found") {
+      title = "Page Not Found | EVENT HORIZON";
     }
 
     document.title = title;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", description);
-  }, [currentPath]);
+  }, [route.view, route.slug]);
 }
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => normalizePath());
+  const pendingHashRef = useRef("");
+
+  const handleNavigate = useCallback((nextPath, hash = "") => {
+    pendingHashRef.current = hash;
+    setCurrentPath(nextPath);
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
+      pendingHashRef.current = window.location.hash.replace(/^#/, "");
       setCurrentPath(normalizePath());
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  useRouteMeta(currentPath);
+  useEffect(() => {
+    const targetHash = pendingHashRef.current;
+    if (!targetHash) return;
+    pendingHashRef.current = "";
+    const raf = window.requestAnimationFrame(() => {
+      const el = document.getElementById(targetHash);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [currentPath]);
 
-  const isResume = currentPath === "/resume";
-  const isCaseStudy = currentPath.startsWith("/projects/");
-  const slug = isCaseStudy ? currentPath.split("/")[2] : "";
+  const route = matchRoute(currentPath);
+  useRouteMeta(route);
 
   return (
     <>
-      <Header currentPath={currentPath} onNavigate={setCurrentPath} />
-      {!isResume && !isCaseStudy && <CosmicScrollField />}
+      <Header currentPath={currentPath} onNavigate={handleNavigate} />
+      {route.view === "home" && <CosmicScrollField />}
 
-      {isResume ? (
-        <ResumePage onNavigate={setCurrentPath} />
-      ) : isCaseStudy ? (
-        <CaseStudy slug={slug} onNavigate={setCurrentPath} />
+      {route.view === "resume" ? (
+        <ResumePage onNavigate={handleNavigate} />
+      ) : route.view === "case-study" ? (
+        <CaseStudy slug={route.slug} onNavigate={handleNavigate} />
+      ) : route.view === "not-found" ? (
+        <main id="main-content" className="case-not-found" tabIndex={-1}>
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("/", handleNavigate);
+            }}
+          >
+            ← Back to portfolio
+          </a>
+          <h1>That destination isn&apos;t in this universe.</h1>
+        </main>
       ) : (
         <main id="main-content" tabIndex={-1}>
           <Hero />
           <About />
           <SkillsConstellation />
-          <ProjectsSection onNavigate={setCurrentPath} />
+          <ProjectsSection onNavigate={handleNavigate} />
           <GitHubObservatory />
           <AstronomySection />
           <AstronomyJournal />
-          <ExperienceSection onNavigate={setCurrentPath} />
+          <ExperienceSection onNavigate={handleNavigate} />
           <ContactSection />
         </main>
       )}
 
-      <Footer currentPath={currentPath} onNavigate={setCurrentPath} />
+      <Footer currentPath={currentPath} onNavigate={handleNavigate} />
     </>
   );
 }

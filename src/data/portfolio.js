@@ -71,14 +71,3 @@ export const CURIOSITIES = [
   { label: "History & architecture", primary: false },
   { label: "Everyday mysteries", primary: false }
 ];
-
-export const ORBITAL_DESTINATIONS = [
-  { id: "about", number: "01", title: "The Observer", detail: "Who I am", angleDeg: -90 },
-  { id: "skills", number: "02", title: "Constellation", detail: "Skills & methods", angleDeg: -45 },
-  { id: "projects", number: "03", title: "Mission Archive", detail: "Case studies", angleDeg: 0 },
-  { id: "observatory", number: "04", title: "Deep Space Net", detail: "GitHub activity", angleDeg: 45 },
-  { id: "astronomy", number: "05", title: "Beyond Screen", detail: "Astronomy", angleDeg: 90 },
-  { id: "astronomy-journal", number: "06", title: "Field Notes", detail: "NASA archive", angleDeg: 135 },
-  { id: "experience", number: "07", title: "Mission Log", detail: "Education & intern", angleDeg: 180 },
-  { id: "contact", number: "08", title: "Open Channel", detail: "Get in touch", angleDeg: -135 }
-];

@@ -150,9 +150,8 @@ export default function Hero() {
       <div className="hero-cosmos" aria-hidden="true">
         <picture>
           <source media="(max-width: 680px)" srcSet="/images/gargantua-mobile.jpg" />
-          <source srcSet="/images/gargantua-inspired.jpg" type="image/jpeg" />
           <img
-            src="/images/gargantua-inspired.png"
+            src="/images/gargantua-inspired.jpg"
             alt=""
             width="1536"
             height="1024"

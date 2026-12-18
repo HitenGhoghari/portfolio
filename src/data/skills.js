@@ -65,14 +65,14 @@ export const SKILL_SECTORS = [
     accent: "gold",
     summary: "Building structured software, responsive web interfaces, and modular backend/assistant systems.",
     nodes: [
-      { id: "python-eng", label: "Python", x: 12, y: 71, role: "Modular CLI/voice applications & backend logic", usedIn: "T.R.A.V.I.S. & Analytics" },
-      { id: "javascript", label: "JavaScript", x: 28, y: 70, role: "Interactive client applications & state logic", usedIn: "EVENT HORIZON, Lavanya Memories" },
-      { id: "react", label: "React", x: 42, y: 72, role: "Component architecture & interactive UI", usedIn: "EVENT HORIZON, Lavanya Memories" },
-      { id: "html", label: "HTML", x: 21, y: 80, role: "Semantic, accessible document structure", usedIn: "Web Projects" },
-      { id: "css", label: "CSS", x: 37, y: 82, role: "Responsive layouts, tokens & typography", usedIn: "EVENT HORIZON, Lavanya Memories" },
-      { id: "c", label: "C", x: 10, y: 83, role: "Foundational systems programming & memory concepts", usedIn: "BCA Coursework" },
-      { id: "cpp", label: "C++", x: 19, y: 85, role: "Object-oriented programming & problem solving", usedIn: "BCA Coursework" },
-      { id: "java", label: "Java", x: 33, y: 86, role: "Object-oriented application foundations", usedIn: "BCA Coursework" }
+      { id: "python-eng", label: "Python", x: 11, y: 70, role: "Modular CLI/voice applications & backend logic", usedIn: "T.R.A.V.I.S. & Analytics" },
+      { id: "javascript", label: "JavaScript", x: 26, y: 70, role: "Interactive client applications & state logic", usedIn: "EVENT HORIZON, Lavanya Memories" },
+      { id: "react", label: "React", x: 43, y: 71, role: "Component architecture & interactive UI", usedIn: "EVENT HORIZON, Lavanya Memories" },
+      { id: "html", label: "HTML", x: 24, y: 80, role: "Semantic, accessible document structure", usedIn: "Web Projects" },
+      { id: "css", label: "CSS", x: 41, y: 82, role: "Responsive layouts, tokens & typography", usedIn: "EVENT HORIZON, Lavanya Memories" },
+      { id: "c", label: "C", x: 9, y: 80, role: "Foundational systems programming & memory concepts", usedIn: "BCA Coursework" },
+      { id: "cpp", label: "C++", x: 17, y: 89, role: "Object-oriented programming & problem solving", usedIn: "BCA Coursework" },
+      { id: "java", label: "Java", x: 33, y: 90, role: "Object-oriented application foundations", usedIn: "BCA Coursework" }
     ],
     edges: [
       ["c", "cpp"],
@@ -93,10 +93,10 @@ export const SKILL_SECTORS = [
     nodes: [
       { id: "sql", label: "SQL", x: 60, y: 71, role: "Relational querying, filtering & aggregation", usedIn: "Database & Analytics Work" },
       { id: "sqlite", label: "SQLite / SQLite3", x: 78, y: 70, role: "Lightweight embedded relational storage", usedIn: "Python & Backend Practice" },
-      { id: "jupyter", label: "Jupyter Notebook", x: 64, y: 82, role: "Reproducible narrative notebooks & EDA", usedIn: "Telco Churn, Cookie Cats A/B" },
-      { id: "git", label: "Git", x: 84, y: 80, role: "Version control & milestone history", usedIn: "All Repositories" },
-      { id: "github", label: "GitHub", x: 62, y: 86, role: "Open-source hosting & documentation", usedIn: "@HitenGhoghari" },
-      { id: "vscode", label: "VS Code", x: 80, y: 85, role: "Primary development environment", usedIn: "Daily Workflow" }
+      { id: "jupyter", label: "Jupyter Notebook", x: 64, y: 81, role: "Reproducible narrative notebooks & EDA", usedIn: "Telco Churn, Cookie Cats A/B" },
+      { id: "git", label: "Git", x: 84, y: 79, role: "Version control & milestone history", usedIn: "All Repositories" },
+      { id: "github", label: "GitHub", x: 62, y: 90, role: "Open-source hosting & documentation", usedIn: "@HitenGhoghari" },
+      { id: "vscode", label: "VS Code", x: 81, y: 89, role: "Primary development environment", usedIn: "Daily Workflow" }
     ],
     edges: [
       ["sql", "sqlite"],

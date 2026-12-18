@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { useRef, useState } from "react";
+import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github, Mail, Maximize2, X } from "lucide-react";
-import CaseStudyInteractive from "./components/CaseStudyInteractive.jsx";
 import { PROJECTS } from "./data/projects.js";
 import { PROFILE } from "./data/portfolio.js";
 import { navigateTo } from "./utils/navigation.js";
+import CaseStudyInteractive from "./components/CaseStudyInteractive.jsx";
+import ModalDialog from "./components/ModalDialog.jsx";
 
 function MetricStrip({ metrics }) {
   return (
@@ -78,17 +78,9 @@ function VisualEvidence({ project, onZoomChart }) {
 
 export default function CaseStudy({ slug, onNavigate }) {
   const [zoomedChart, setZoomedChart] = useState(null);
+  const closeBtnRef = useRef(null);
   const projectIndex = PROJECTS.findIndex((p) => p.slug === slug);
   const project = projectIndex >= 0 ? PROJECTS[projectIndex] : null;
-
-  useEffect(() => {
-    if (!zoomedChart) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setZoomedChart(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoomedChart]);
 
   if (!project) {
     return (
@@ -324,46 +316,34 @@ export default function CaseStudy({ slug, onNavigate }) {
         </div>
       </section>
 
-      {typeof document !== "undefined" &&
-        createPortal(
-          <AnimatePresence>
-            {zoomedChart && (
-              <motion.div
-                className="lightbox-backdrop"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onMouseDown={(e) => {
-                  if (e.target === e.currentTarget) setZoomedChart(null);
-                }}
+      <ModalDialog
+        open={Boolean(zoomedChart)}
+        onClose={() => setZoomedChart(null)}
+        labelledBy="chart-lightbox-title"
+        initialFocusRef={closeBtnRef}
+      >
+        {zoomedChart && (
+          <>
+            <div className="lightbox-header">
+              <div>
+                <span id="chart-lightbox-title">{zoomedChart.title}</span>
+                <small>{zoomedChart.caption}</small>
+              </div>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={() => setZoomedChart(null)}
+                aria-label="Close chart preview"
               >
-                <motion.div
-                  className="lightbox-dialog"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="chart-lightbox-title"
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                >
-                  <div className="lightbox-header">
-                    <div>
-                      <span id="chart-lightbox-title">{zoomedChart.title}</span>
-                      <small>{zoomedChart.caption}</small>
-                    </div>
-                    <button type="button" onClick={() => setZoomedChart(null)} aria-label="Close chart preview">
-                      <X size={18} aria-hidden="true" />
-                    </button>
-                  </div>
-                  <div className="lightbox-body">
-                    <img src={zoomedChart.src} alt={`${zoomedChart.title} — ${zoomedChart.caption}`} />
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>,
-          document.body
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="lightbox-body">
+              <img src={zoomedChart.src} alt={`${zoomedChart.title} — ${zoomedChart.caption}`} />
+            </div>
+          </>
         )}
+      </ModalDialog>
     </main>
   );
 }

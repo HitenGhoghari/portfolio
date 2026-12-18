@@ -68,7 +68,7 @@ export default function ExperienceSection({ onNavigate }) {
       <div className="experience-resume-cta">
         <div>
           <strong>Recruiting or reviewing my background?</strong>
-          <span>View the structured resume summary and download the authoritative PDF in one click.</span>
+          <span>View the Visual summary and download the authoritative PDF in one click.</span>
         </div>
         <a
           className="button button-primary"

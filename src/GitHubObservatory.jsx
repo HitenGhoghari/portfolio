@@ -165,6 +165,17 @@ export default function GitHubObservatory() {
           </div>
         ) : (
           <>
+            {status === "error" && error && (
+              <div className="observatory-inline-error" role="status">
+                <span>
+                  <AlertCircle size={15} aria-hidden="true" />
+                  {error}
+                </span>
+                <button type="button" onClick={loadGitHub}>
+                  Retry
+                </button>
+              </div>
+            )}
             <div className="observatory-stats">
               <div>
                 <strong>{profile?.public_repos ?? repos.length}</strong>

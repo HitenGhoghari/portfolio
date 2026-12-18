@@ -47,13 +47,12 @@ export default function AstronomySection() {
         </p>
 
         <div className="observatory-notes-box" aria-label="Personal astronomy field notes">
-          <div className="notes-tabs" role="tablist" aria-label="Select field note">
+          <div className="notes-tabs" role="group" aria-label="Select field note">
             {FIELD_NOTES.map((note) => (
               <button
                 key={note.id}
                 type="button"
-                role="tab"
-                aria-selected={activeNote === note.id}
+                aria-pressed={activeNote === note.id}
                 className={`note-tab ${activeNote === note.id ? "is-active" : ""}`}
                 onClick={() => setActiveNote(note.id)}
               >

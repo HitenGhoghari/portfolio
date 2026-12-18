@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -16,6 +14,7 @@ import {
   Waves,
   X
 } from "lucide-react";
+import ModalDialog from "./components/ModalDialog.jsx";
 
 const NASA_API = "https://images-api.nasa.gov/search";
 
@@ -61,7 +60,7 @@ export default function AstronomyJournal() {
           const data = item?.data?.[0];
           const imageLink =
             (item?.links || []).find((link) => link.render === "image") || (item?.links || [])[0];
-          if (!data || !imageLink?.href || data.media_type !== "image") return null;
+          if (!data?.nasa_id || !imageLink?.href || data.media_type !== "image") return null;
           return {
             id: data.nasa_id,
             title: data.title || "Untitled NASA image",
@@ -89,19 +88,6 @@ export default function AstronomyJournal() {
     loadImages(submittedQuery, controller.signal);
     return () => controller.abort();
   }, [submittedQuery, loadImages, refreshTick]);
-
-  useEffect(() => {
-    if (!selectedRecord) return;
-    const timer = window.setTimeout(() => closeBtnRef.current?.focus(), 20);
-    const onKey = (e) => {
-      if (e.key === "Escape") setSelectedRecord(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [selectedRecord]);
 
   const featured = items[0];
   const gallery = useMemo(() => items.slice(1, 7), [items]);
@@ -145,18 +131,21 @@ export default function AstronomyJournal() {
       <div className="journal-explorer">
         <aside className="journal-sidebar">
           <span className="journal-side-title">EXPLORE A SUBJECT</span>
-          {topics.map(({ id, label, icon: Icon }) => (
-            <button
-              type="button"
-              key={id}
-              className={activeTopic === id ? "journal-topic active" : "journal-topic"}
-              onClick={() => chooseTopic(id)}
-            >
-              <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
-              <span>{label}</span>
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </button>
-          ))}
+          <div role="group" aria-label="NASA archive subject filters" className="journal-topic-list">
+            {topics.map(({ id, label, icon: Icon }) => (
+              <button
+                type="button"
+                key={id}
+                aria-pressed={activeTopic === id}
+                className={activeTopic === id ? "journal-topic active" : "journal-topic"}
+                onClick={() => chooseTopic(id)}
+              >
+                <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span>{label}</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
 
           <div className="journal-search-block">
             <span className="journal-side-title">FOLLOW A QUESTION</span>
@@ -180,9 +169,12 @@ export default function AstronomyJournal() {
           </p>
         </aside>
 
-        <div className="journal-results" aria-live="polite">
+        <div className="journal-results">
           <div className="journal-results-top">
-            <span>{submittedQuery.toUpperCase()} / IMAGE RECORDS</span>
+            <span aria-live="polite">
+              {submittedQuery.toUpperCase()} /{" "}
+              {status === "loading" ? "SCANNING ARCHIVE…" : `${items.length} IMAGE RECORDS`}
+            </span>
             <button
               type="button"
               onClick={() => setRefreshTick((value) => value + 1)}
@@ -254,7 +246,7 @@ export default function AstronomyJournal() {
             </>
           ) : (
             <div className="journal-state">
-              <p>No images found for this search.</p>
+              <p>{error || "No images found for this search."}</p>
             </div>
           )}
         </div>
@@ -296,58 +288,41 @@ export default function AstronomyJournal() {
         </a>
       </div>
 
-      {typeof document !== "undefined" &&
-        createPortal(
-          <AnimatePresence>
-            {selectedRecord && (
-              <motion.div
-                className="lightbox-backdrop"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onMouseDown={(e) => {
-                  if (e.target === e.currentTarget) setSelectedRecord(null);
-                }}
+      <ModalDialog
+        open={Boolean(selectedRecord)}
+        onClose={() => setSelectedRecord(null)}
+        labelledBy="nasa-modal-title"
+        dialogClassName="lightbox-dialog nasa-dialog"
+        initialFocusRef={closeBtnRef}
+      >
+        {selectedRecord && (
+          <>
+            <div className="lightbox-header">
+              <div>
+                <span id="nasa-modal-title">{selectedRecord.title}</span>
+                <small>
+                  {selectedRecord.center} · {safeYear(selectedRecord.date)} · CREDIT: {selectedRecord.credit}
+                </small>
+              </div>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={() => setSelectedRecord(null)}
+                aria-label="Close NASA image details"
               >
-                <motion.div
-                  className="lightbox-dialog nasa-dialog"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="nasa-modal-title"
-                  initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <div className="lightbox-header">
-                    <div>
-                      <span id="nasa-modal-title">{selectedRecord.title}</span>
-                      <small>
-                        {selectedRecord.center} · {safeYear(selectedRecord.date)} · CREDIT: {selectedRecord.credit}
-                      </small>
-                    </div>
-                    <button
-                      ref={closeBtnRef}
-                      type="button"
-                      onClick={() => setSelectedRecord(null)}
-                      aria-label="Close NASA image details"
-                    >
-                      <X size={18} aria-hidden="true" />
-                    </button>
-                  </div>
-                  <div className="lightbox-body nasa-modal-body">
-                    <img src={selectedRecord.image} alt={selectedRecord.title} />
-                    <p>{selectedRecord.description}</p>
-                    <a className="button button-primary" href={selectedRecord.url} target="_blank" rel="noopener noreferrer">
-                      Open full NASA record <ExternalLink size={15} aria-hidden="true" />
-                    </a>
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>,
-          document.body
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="lightbox-body nasa-modal-body">
+              <img src={selectedRecord.image} alt={selectedRecord.title} />
+              <p>{selectedRecord.description}</p>
+              <a className="button button-primary" href={selectedRecord.url} target="_blank" rel="noopener noreferrer">
+                Open full NASA record <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </>
         )}
+      </ModalDialog>
     </section>
   );
 }

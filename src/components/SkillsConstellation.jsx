@@ -60,11 +60,10 @@ export default function SkillsConstellation() {
         </p>
       </div>
 
-      <div className="constellation-controls" role="tablist" aria-label="Filter skill constellation sectors">
+      <div className="constellation-controls" role="group" aria-label="Filter skill constellation sectors">
         <button
           type="button"
-          role="tab"
-          aria-selected={activeSectorId === "all"}
+          aria-pressed={activeSectorId === "all"}
           className={`constellation-tab ${activeSectorId === "all" ? "is-active" : ""}`}
           onClick={() => handleSectorChange("all")}
         >
@@ -78,8 +77,7 @@ export default function SkillsConstellation() {
             <button
               key={sector.id}
               type="button"
-              role="tab"
-              aria-selected={isActive}
+              aria-pressed={isActive}
               className={`constellation-tab accent-${sector.accent} ${isActive ? "is-active" : ""}`}
               onClick={() => handleSectorChange(sector.id)}
             >
@@ -154,30 +152,31 @@ export default function SkillsConstellation() {
           })}
         </div>
 
-        <motion.aside
-          key={selectedSkill.id}
-          className={`constellation-inspector accent-${selectedSkill.accent}`}
-          aria-live="polite"
-          initial={{ opacity: 0.5, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="inspector-header">
-            <span>{selectedSkill.sectorRegion}</span>
-            <small>{selectedSkill.sectorTitle}</small>
-          </div>
-          <h3>{selectedSkill.label}</h3>
-          <p className="inspector-role">{selectedSkill.role}</p>
-          <div className="inspector-meta">
-            <span>APPLIED IN</span>
-            <strong>{selectedSkill.usedIn}</strong>
-          </div>
+        <div className="constellation-inspector-wrap" aria-live="polite">
+          <motion.aside
+            key={selectedSkill.id}
+            className={`constellation-inspector accent-${selectedSkill.accent}`}
+            initial={{ opacity: 0.5, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="inspector-header">
+              <span>{selectedSkill.sectorRegion}</span>
+              <small>{selectedSkill.sectorTitle}</small>
+            </div>
+            <h3>{selectedSkill.label}</h3>
+            <p className="inspector-role">{selectedSkill.role}</p>
+            <div className="inspector-meta">
+              <span>APPLIED IN</span>
+              <strong>{selectedSkill.usedIn}</strong>
+            </div>
 
-          <div className="inspector-sector-summary">
-            <span>SECTOR FOCUS</span>
-            <p>{SKILL_SECTORS.find((s) => s.id === selectedSkill.sectorId)?.summary}</p>
-          </div>
-        </motion.aside>
+            <div className="inspector-sector-summary">
+              <span>SECTOR FOCUS</span>
+              <p>{SKILL_SECTORS.find((s) => s.id === selectedSkill.sectorId)?.summary}</p>
+            </div>
+          </motion.aside>
+        </div>
       </div>
 
       <div className="skill-matrix-grid">

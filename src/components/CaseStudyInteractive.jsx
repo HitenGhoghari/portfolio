@@ -45,13 +45,12 @@ function TelcoExplorer() {
           <span className="lab-eyebrow">INTERACTIVE SEGMENT EXPLORER</span>
           <strong>Inspect verified churn drivers across 7,043 customer records</strong>
         </div>
-        <div className="lab-tabs" role="tablist" aria-label="Select churn segment dimension">
+        <div className="lab-tabs" role="group" aria-label="Select churn segment dimension">
           {Object.entries(segments).map(([key, item]) => (
             <button
               key={key}
               type="button"
-              role="tab"
-              aria-selected={segment === key}
+              aria-pressed={segment === key}
               className={`lab-tab ${segment === key ? "is-active" : ""}`}
               onClick={() => setSegment(key)}
             >
@@ -127,11 +126,10 @@ function CookieCatsExplorer() {
           <span className="lab-eyebrow">INTERACTIVE A/B EXPERIMENT COMPARISON</span>
           <strong>gate_30 (44,700 players) vs. gate_40 (45,489 players)</strong>
         </div>
-        <div className="lab-tabs" role="tablist" aria-label="Select retention metric">
+        <div className="lab-tabs" role="group" aria-label="Select retention metric">
           <button
             type="button"
-            role="tab"
-            aria-selected={metric === "retention_1"}
+            aria-pressed={metric === "retention_1"}
             className={`lab-tab ${metric === "retention_1" ? "is-active" : ""}`}
             onClick={() => setMetric("retention_1")}
           >
@@ -139,8 +137,7 @@ function CookieCatsExplorer() {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={metric === "retention_7"}
+            aria-pressed={metric === "retention_7"}
             className={`lab-tab ${metric === "retention_7" ? "is-active" : ""}`}
             onClick={() => setMetric("retention_7")}
           >
@@ -229,13 +226,12 @@ function LavanyaExplorer({ liveUrl }) {
         )}
       </div>
 
-      <div className="lab-tabs" role="tablist" aria-label="Inspect Lavanya Memories routes">
+      <div className="lab-tabs" role="group" aria-label="Inspect Lavanya Memories routes">
         {routes.map((route) => (
           <button
             key={route.path}
             type="button"
-            role="tab"
-            aria-selected={selectedRoute === route.path}
+            aria-pressed={selectedRoute === route.path}
             className={`lab-tab ${selectedRoute === route.path ? "is-active" : ""}`}
             onClick={() => setSelectedRoute(route.path)}
           >
@@ -246,7 +242,7 @@ function LavanyaExplorer({ liveUrl }) {
 
       <div className="lab-body" aria-live="polite">
         <span className="lab-test-meta">VERIFIED ROUTE · {active.path}</span>
-        <h4 className="lab-subhead">{active.title}</h4>
+        <h3 className="lab-subhead">{active.title}</h3>
         <p className="lab-takeaway">{active.detail}</p>
       </div>
     </div>

@@ -23,9 +23,9 @@ export default function ContactSection() {
       textarea.style.left = "-9999px";
       document.body.appendChild(textarea);
       textarea.select();
-      document.execCommand("copy");
+      const ok = document.execCommand("copy");
       document.body.removeChild(textarea);
-      setCopied(true);
+      if (ok) setCopied(true);
     }
   };
 

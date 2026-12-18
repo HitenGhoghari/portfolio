@@ -1,10 +1,25 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Download, FileText, Sparkles } from "lucide-react";
 import { PROFILE } from "./data/portfolio.js";
 import ResumeSpatial5D from "./components/ResumeSpatial5D.jsx";
 
 export default function ResumePage({ onNavigate }) {
   const [viewMode, setViewMode] = useState("pdf");
+  const pdfTabRef = useRef(null);
+  const visualTabRef = useRef(null);
+
+  const handleTabKeyDown = (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      if (viewMode === "pdf") {
+        setViewMode("visual");
+        visualTabRef.current?.focus();
+      } else {
+        setViewMode("pdf");
+        pdfTabRef.current?.focus();
+      }
+    }
+  };
 
   return (
     <main id="main-content" className="resume-page" tabIndex={-1}>
@@ -27,20 +42,30 @@ export default function ResumePage({ onNavigate }) {
         <div className="resume-view-bar">
           <div className="resume-view-tabs" role="tablist" aria-label="Choose resume view">
             <button
+              ref={pdfTabRef}
+              id="resume-tab-pdf"
               type="button"
               role="tab"
               aria-selected={viewMode === "pdf"}
+              aria-controls="resume-panel-pdf"
+              tabIndex={viewMode === "pdf" ? 0 : -1}
               className={`resume-view-tab ${viewMode === "pdf" ? "is-active" : ""}`}
               onClick={() => setViewMode("pdf")}
+              onKeyDown={handleTabKeyDown}
             >
               <FileText size={14} aria-hidden="true" /> PDF Preview
             </button>
             <button
+              ref={visualTabRef}
+              id="resume-tab-visual"
               type="button"
               role="tab"
               aria-selected={viewMode === "visual"}
+              aria-controls="resume-panel-visual"
+              tabIndex={viewMode === "visual" ? 0 : -1}
               className={`resume-view-tab ${viewMode === "visual" ? "is-active" : ""}`}
               onClick={() => setViewMode("visual")}
+              onKeyDown={handleTabKeyDown}
             >
               <Sparkles size={14} aria-hidden="true" /> Visual
             </button>
@@ -49,7 +74,12 @@ export default function ResumePage({ onNavigate }) {
         </div>
 
         {viewMode === "pdf" ? (
-          <div className="resume-pdf-panel">
+          <div
+            id="resume-panel-pdf"
+            role="tabpanel"
+            aria-labelledby="resume-tab-pdf"
+            className="resume-pdf-panel"
+          >
             <div className="resume-viewer">
               <iframe title="Hiten Ghoghari resume PDF" src={`${PROFILE.resumePdf}#view=FitH`} />
             </div>
@@ -62,7 +92,13 @@ export default function ResumePage({ onNavigate }) {
             </p>
           </div>
         ) : (
-          <ResumeSpatial5D onNavigate={onNavigate} />
+          <div
+            id="resume-panel-visual"
+            role="tabpanel"
+            aria-labelledby="resume-tab-visual"
+          >
+            <ResumeSpatial5D onNavigate={onNavigate} />
+          </div>
         )}
       </section>
     </main>

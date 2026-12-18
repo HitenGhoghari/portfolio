@@ -1,3 +1,4 @@
+import { Github, Linkedin } from "lucide-react";
 import { PROFILE } from "../data/portfolio.js";
 import { navigateTo } from "../utils/navigation.js";
 
@@ -13,6 +14,7 @@ export default function Footer({ currentPath, onNavigate }) {
           e.preventDefault();
           navigateTo(topHref, onNavigate);
         }}
+        aria-label="Back to top"
       >
         HG<span>.</span>
       </a>
@@ -20,15 +22,14 @@ export default function Footer({ currentPath, onNavigate }) {
       <span>
         © {new Date().getFullYear()} {PROFILE.name.toUpperCase()}
       </span>
-      <a
-        href={topHref}
-        onClick={(e) => {
-          e.preventDefault();
-          navigateTo(topHref, onNavigate);
-        }}
-      >
-        BACK TO TOP ↑
-      </a>
+      <div className="social-links" aria-label="Social links">
+        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <Github size={17} aria-hidden="true" />
+        </a>
+        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <Linkedin size={17} aria-hidden="true" />
+        </a>
+      </div>
     </footer>
   );
 }

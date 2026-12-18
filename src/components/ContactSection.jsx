@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { PROFILE } from "../data/portfolio.js";
 
 export default function ContactSection() {
@@ -58,21 +58,6 @@ export default function ContactSection() {
           {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
           {copied ? "Email copied to clipboard" : "Copy email address"}
         </button>
-      </div>
-
-      <div className="contact-meta">
-        <a href={`mailto:${PROFILE.email}`}>
-          <Mail size={16} aria-hidden="true" /> {PROFILE.email}
-        </a>
-        <span className="contact-location">{PROFILE.location}</span>
-        <div className="social-links">
-          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-            <Github size={18} aria-hidden="true" />
-          </a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-            <Linkedin size={18} aria-hidden="true" />
-          </a>
-        </div>
       </div>
     </section>
   );

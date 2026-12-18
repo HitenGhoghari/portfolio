@@ -4488,47 +4488,56 @@ main[id] {
     max-height: calc(100svh - 96px);
   }
 
-  /* Unified Mobile Hero Composition: Continuous Gargantua cosmos layered seamlessly behind typography */
+  /* Unified Mobile Hero: Full-screen 100svh cosmos, upper-middle typography, Gargantua centered in lower sky */
   .hero {
     min-height: 100svh;
-    padding: 84px 6% 36px;
-    justify-content: flex-end;
+    padding: 96px 6% 32px;
+    justify-content: space-between;
   }
 
   .hero-cosmos {
     position: absolute;
-    inset: 44px 0 auto 0;
+    inset: 0;
     width: 100%;
-    height: 60svh;
-    min-height: 360px;
-    max-height: 580px;
+    height: 100%;
+    min-height: 100svh;
+    max-height: none;
     margin: 0;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 66%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 66%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-cosmos picture {
+    position: absolute;
+    inset: 30% 0 0 0;
+    width: 100%;
+    height: 70%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 76%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 76%, transparent 100%);
   }
 
   .hero-cosmos img {
     object-fit: cover;
-    object-position: 63% 48%;
+    object-position: 63% 54%;
     transform: none;
     animation: none;
   }
 
   .hero-cosmos::after {
     background:
-      linear-gradient(180deg, rgba(5, 6, 9, 0.28) 0%, transparent 22%, rgba(5, 6, 9, 0.45) 68%, var(--bg-void) 100%),
-      linear-gradient(90deg, rgba(5, 6, 9, 0.2) 0%, transparent 15%, transparent 85%, rgba(5, 6, 9, 0.2) 100%);
+      linear-gradient(180deg, var(--bg-void) 0%, rgba(5, 6, 9, 0.78) 34%, rgba(5, 6, 9, 0.12) 56%, rgba(5, 6, 9, 0.18) 82%, var(--bg-void) 100%),
+      linear-gradient(90deg, rgba(5, 6, 9, 0.22) 0%, transparent 15%, transparent 85%, rgba(5, 6, 9, 0.22) 100%);
   }
 
   .lensing-glow {
     left: 50%;
-    top: 48%;
-    width: 72vw;
+    top: 66%;
+    width: 76vw;
   }
 
   .hero-content {
-    margin-top: auto;
-    margin-bottom: 24px;
+    margin-top: clamp(14px, 4vh, 42px);
+    margin-bottom: 0;
   }
 
   .hero-scene-meta {

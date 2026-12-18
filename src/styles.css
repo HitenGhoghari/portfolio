@@ -3476,6 +3476,377 @@ main[id] {
   text-underline-offset: 3px;
 }
 
+/* =========================================================
+   5D SPATIAL RESUME OBSERVATORY
+   ========================================================= */
+.spatial-5d-shell {
+  display: grid;
+  gap: 20px;
+}
+
+.spatial-controls-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 16px;
+}
+
+.spatial-control-block {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+}
+
+.spatial-control-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--gold);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.spatial-time-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.spatial-time-head .spatial-control-label {
+  margin-bottom: 0;
+}
+
+.spatial-time-head small {
+  color: var(--blue);
+  font: 500 11px/1 var(--mono);
+}
+
+.spatial-pill-row,
+.spatial-epoch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spatial-pill,
+.spatial-epoch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font: 400 11px/1 var(--mono);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.spatial-pill:hover,
+.spatial-pill.is-active,
+.spatial-epoch-chip:hover,
+.spatial-epoch-chip.is-active {
+  color: var(--text-primary);
+  border-color: var(--gold);
+  background: rgba(217, 183, 122, 0.11);
+}
+
+.spatial-time-controls {
+  display: grid;
+  gap: 10px;
+}
+
+.spatial-time-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.spatial-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.spatial-stage-viewport {
+  position: relative;
+  min-height: 490px;
+  perspective: 1100px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(130, 155, 197, 0.14), transparent 58%),
+    radial-gradient(circle at 50% 48%, rgba(217, 183, 122, 0.06), transparent 36%),
+    var(--bg-primary);
+  overflow: hidden;
+  padding: 20px;
+}
+
+.spatial-stage-plane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  transform-style: preserve-3d;
+}
+
+.spatial-grid-floor {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(130, 155, 197, 0.1);
+  border-radius: var(--radius-md);
+  background-image:
+    linear-gradient(to right, rgba(130, 155, 197, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 155, 197, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  transform: translateZ(-26px);
+  pointer-events: none;
+}
+
+.spatial-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  border: 1px dashed rgba(217, 183, 122, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.spatial-orbit-ring.ring-outer {
+  width: 74%;
+  height: 78%;
+  transform: translate(-50%, -50%) translateZ(-8px);
+}
+
+.spatial-orbit-ring.ring-inner {
+  width: 40%;
+  height: 44%;
+  border-style: solid;
+  border-color: rgba(130, 155, 197, 0.18);
+  transform: translate(-50%, -50%) translateZ(10px);
+}
+
+.spatial-tethers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spatial-tether {
+  stroke: rgba(130, 155, 197, 0.22);
+  stroke-width: 0.35;
+}
+
+.spatial-tether.is-lit {
+  stroke: rgba(217, 183, 122, 0.55);
+  stroke-width: 0.55;
+}
+
+.spatial-node {
+  position: absolute;
+  width: 168px;
+  padding: 13px 14px;
+  border: 1px solid rgba(130, 155, 197, 0.24);
+  border-radius: var(--radius-md);
+  background: rgba(13, 18, 32, 0.92);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease, transform 0.28s var(--ease-gravity);
+}
+
+.spatial-node:hover,
+.spatial-node.is-selected {
+  z-index: 4;
+  border-color: var(--gold);
+  background: var(--bg-elevated);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(217, 183, 122, 0.2);
+}
+
+.spatial-node.is-recessed {
+  opacity: 0.38;
+}
+
+.spatial-node.is-recessed:hover,
+.spatial-node.is-recessed.is-selected {
+  opacity: 1;
+}
+
+.spatial-node-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+}
+
+.spatial-node-head strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.spatial-node-metric {
+  font: 400 22px/1.1 var(--serif);
+  color: var(--text-primary);
+}
+
+.spatial-node small {
+  font: 400 11px/1.3 var(--mono);
+  color: var(--text-secondary);
+}
+
+.spatial-stage-hud {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-muted);
+  font: 400 11px/1 var(--mono);
+  pointer-events: none;
+}
+
+.spatial-inspector {
+  padding: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.spatial-inspector-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 11px/1.2 var(--mono);
+  color: var(--gold);
+}
+
+.spatial-epoch-tag {
+  color: var(--blue);
+}
+
+.spatial-inspector h3 {
+  margin: 0;
+  font: 400 30px/1.1 var(--serif);
+}
+
+.spatial-inspector-sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.spatial-metric-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+}
+
+.spatial-metric-banner strong {
+  font: 400 28px/1 var(--serif);
+  color: var(--gold);
+}
+
+.spatial-metric-banner span {
+  font: 400 11px/1.3 var(--mono);
+  color: var(--text-secondary);
+}
+
+.spatial-highlights {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  display: grid;
+  gap: 6px;
+}
+
+.spatial-project-links {
+  display: grid;
+  gap: 10px;
+}
+
+.spatial-project-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  transition: border-color 0.2s ease;
+}
+
+.spatial-project-links a:hover {
+  border-color: var(--gold);
+}
+
+.spatial-project-links span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spatial-project-links strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.spatial-project-links small {
+  font: 400 11px var(--mono);
+  color: var(--text-muted);
+}
+
+.spatial-toolkit-grid {
+  display: grid;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.spatial-toolkit-group {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.spatial-toolkit-group strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.spatial-epoch-note {
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
 .resume-contact-line {
   display: flex;
   flex-wrap: wrap;
@@ -4000,9 +4371,11 @@ main[id] {
   .journal-heading-row,
   .case-body,
   .resume-grid,
-  .constellation-workspace {
+  .constellation-workspace,
+  .spatial-controls-grid,
+  .spatial-workspace {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
   }
 
   .constellation-sky {
@@ -4386,6 +4759,42 @@ main[id] {
   .resume-viewer {
     min-height: 440px;
     height: 125vw;
+  }
+
+  .spatial-stage-viewport {
+    min-height: auto;
+    perspective: none;
+    padding: 14px;
+  }
+
+  .spatial-stage-plane {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    transform: none !important;
+  }
+
+  .spatial-grid-floor,
+  .spatial-orbit-ring,
+  .spatial-tethers,
+  .spatial-stage-hud {
+    display: none;
+  }
+
+  .spatial-node {
+    position: static;
+    width: 100%;
+    transform: none !important;
+  }
+
+  .spatial-node:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .spatial-pill,
+  .spatial-epoch-chip {
+    min-height: 44px;
   }
 
   .role-lens-bar,

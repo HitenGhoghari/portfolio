@@ -1,7 +1,9 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { ArrowUpRight, Download, FileText, Sparkles } from "lucide-react";
 import { PROFILE } from "./data/portfolio.js";
 import ResumeSpatial5D from "./components/ResumeSpatial5D.jsx";
+
+const ResumePdfViewer = lazy(() => import("./components/ResumePdfViewer.jsx"));
 
 export default function ResumePage({ onNavigate }) {
   const [viewMode, setViewMode] = useState("pdf");
@@ -80,13 +82,22 @@ export default function ResumePage({ onNavigate }) {
             aria-labelledby="resume-tab-pdf"
             className="resume-pdf-panel"
           >
-            <div className="resume-viewer">
-              <iframe title="Hiten Ghoghari resume PDF" src={`${PROFILE.resumePdf}#view=FitH`} />
-            </div>
+            <Suspense
+              fallback={
+                <div className="resume-viewer resume-pdf-stage">
+                  <div className="resume-pdf-loading" role="status">
+                    <div className="loading-orbit" aria-hidden="true" />
+                    <span>Loading resume PDF viewer…</span>
+                  </div>
+                </div>
+              }
+            >
+              <ResumePdfViewer src={PROFILE.resumePdf} title="Hiten Ghoghari resume PDF" />
+            </Suspense>
             <p className="resume-fallback">
-              If the embedded PDF preview does not load in your browser,{" "}
+              Prefer the raw file or switching views?{" "}
               <a href={PROFILE.resumePdf} target="_blank" rel="noopener noreferrer">
-                open the PDF directly
+                Open the PDF directly
               </a>{" "}
               or switch to <strong>Visual</strong> above.
             </p>

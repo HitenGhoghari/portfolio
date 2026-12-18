@@ -3031,22 +3031,126 @@ main[id] {
   line-height: 1.5;
 }
 
-.resume-viewer {
-  width: 100%;
-  height: min(980px, 120vw);
-  min-height: 600px;
+.resume-viewer-shell {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--bg-secondary);
   overflow: hidden;
 }
 
-.resume-viewer iframe {
+.resume-pdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-primary);
+}
+
+.resume-pdf-meta {
+  color: var(--text-muted);
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.resume-pdf-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resume-pdf-zoom-value {
+  min-width: 44px;
+  text-align: center;
+  color: var(--text-primary);
+  font: 500 12px/1 var(--mono);
+}
+
+.resume-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: 500 11px/1 var(--mono);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.resume-pdf-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: rgba(217, 183, 122, 0.1);
+}
+
+.resume-pdf-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.resume-viewer {
+  width: 100%;
+  background: var(--bg-secondary);
+}
+
+.resume-viewer-iframe-fallback {
+  height: min(980px, 120vw);
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.resume-viewer-iframe-fallback iframe {
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
   background: #ffffff;
+}
+
+.resume-pdf-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  min-height: 460px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.resume-pdf-stage.is-zoomed {
+  align-items: flex-start;
+}
+
+.resume-pdf-page {
+  flex: 0 0 auto;
+  border-radius: 3px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.resume-pdf-page canvas {
+  display: block;
+}
+
+.resume-pdf-loading {
+  margin: auto;
+  padding: 64px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-secondary);
+  font: 400 13px/1.5 var(--mono);
+  text-align: center;
 }
 
 .resume-fallback {
@@ -4143,16 +4247,30 @@ main[id] {
     align-items: flex-start;
   }
 
+  .resume-hero {
+    padding: 36px 5% 32px;
+  }
+
+  .resume-workspace {
+    padding: 20px 12px 48px;
+  }
+
   .resume-view-bar {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .resume-view-tab {
+  .resume-view-tab,
+  .resume-pdf-btn {
     min-height: 44px;
   }
 
-  .resume-viewer {
+  .resume-pdf-stage {
+    padding: 8px;
+    min-height: 360px;
+  }
+
+  .resume-viewer-iframe-fallback {
     min-height: 440px;
     height: 125vw;
   }

@@ -1,20 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 
+const DEFAULT_SITE_URL = "https://hitenghoghari.vercel.app";
 const rawSiteUrl =
   process.env.SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "");
+    : DEFAULT_SITE_URL);
 const siteUrl = rawSiteUrl.replace(/\/$/, "");
-
-if (!siteUrl) {
-  console.log(
-    "SITE_URL / VERCEL_PROJECT_PRODUCTION_URL / VERCEL_URL is not set; skipping sitemap & canonical URL rewrite."
-  );
-  process.exit(0);
-}
 
 const today = new Date().toISOString().slice(0, 10);
 const routes = [
@@ -43,41 +35,18 @@ const cleanedRobots = robots
   .filter((line) => !line.toLowerCase().startsWith("sitemap:"))
   .join("\n")
   .trimEnd();
-await writeFile(robotsPath, `${cleanedRobots}\nSitemap: ${siteUrl}/sitemap.xml\n`);
+await writeFile(robotsPath, `${cleanedRobots}\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 
-const llmsPath = "dist/llms.txt";
-const llms = await readFile(llmsPath, "utf8").catch(() => null);
-if (llms) {
-  const updatedLlms = llms
-    .replace(/\]\(\/([^)]*)\)/g, `](${siteUrl}/$1)`)
-    .replace(/Authoritative Resume PDF:\*\* \/resume\.pdf/, `Authoritative Resume PDF:** ${siteUrl}/resume.pdf`);
-  await writeFile(llmsPath, updatedLlms);
+if (siteUrl !== DEFAULT_SITE_URL) {
+  const llmsPath = "dist/llms.txt";
+  const llms = await readFile(llmsPath, "utf8").catch(() => null);
+  if (llms) {
+    await writeFile(llmsPath, llms.replaceAll(DEFAULT_SITE_URL, siteUrl));
+  }
+
+  const htmlPath = "dist/index.html";
+  const html = await readFile(htmlPath, "utf8");
+  await writeFile(htmlPath, html.replaceAll(DEFAULT_SITE_URL, siteUrl));
 }
 
-const htmlPath = "dist/index.html";
-let html = await readFile(htmlPath, "utf8");
-html = html.replace(
-  /content="\/images\/gargantua-inspired\.jpg"/g,
-  `content="${siteUrl}/images/gargantua-inspired.jpg"`
-);
-html = html.replace(
-  /"@id":\s*"#website"/,
-  `"@id": "${siteUrl}/#website",\n            "url": "${siteUrl}/"`
-);
-html = html.replace(
-  /"@id":\s*"#person"/g,
-  `"@id": "${siteUrl}/#person"`
-);
-html = html.replace(
-  `"name": "Hiten Ghoghari",`,
-  `"name": "Hiten Ghoghari",\n            "url": "${siteUrl}/",`
-);
-if (!html.includes('rel="canonical"')) {
-  html = html.replace(
-    "</head>",
-    `  <link rel="canonical" href="${siteUrl}/" />\n    <meta property="og:url" content="${siteUrl}/" />\n  </head>`
-  );
-}
-await writeFile(htmlPath, html);
-
-console.log(`Generated sitemap, robots.txt, llms.txt, and absolute metadata for ${siteUrl}`);
+console.log(`Generated sitemap, robots.txt, and metadata for ${siteUrl}`);

@@ -36,7 +36,7 @@ export default function ContactSection() {
       </div>
 
       <div className="contact-content">
-        <p className="contact-kicker">INTERNSHIPS · DATA ANALYTICS · SOFTWARE DEVELOPMENT</p>
+        <p className="contact-kicker">DATA ANALYST · WEB DEVELOPER</p>
         <h2>
           Let&apos;s make
           <br />

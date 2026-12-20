@@ -1,12 +1,12 @@
 export const PROFILE = {
   name: "Hiten Ghoghari",
   brandMark: "HG.",
-  universeName: "EVENT HORIZON",
-  title: "Developer | Data Analyst",
+  universeName: "DataVerse",
+  title: "Data Analyst | Developer",
   location: "Surat, Gujarat, India",
   coordinates: {
-    lat: "21°10' N",
-    lon: "72°49' E"
+    lat: "21°13'25.7 N",
+    lon: "72°49'38.9 E"
   },
   email: "hitenghoghari@gmail.com",
   github: "https://github.com/HitenGhoghari",
@@ -22,7 +22,7 @@ export const EDUCATION = [
   {
     period: "EXPECTED GRADUATION · 2027",
     degree: "Bachelor of Computer Applications (BCA)",
-    institution: "C.K. Pithawalla College of Engineering & Technology, Surat",
+    institution: "C. K. Pithawalla College of Commerce – Management – Computer Application (CKPCMC)",
     detail: "CGPA: 7.11 / 10 through Semester 4"
   }
 ];
@@ -64,10 +64,16 @@ export const CERTIFICATIONS = [
 ];
 
 export const CURIOSITIES = [
-  { label: "Astronomy", note: "strongest interest", primary: true },
+  { label: "Python", primary: true },
   { label: "Deep ocean", primary: false },
+  { label: "C++", primary: false },
   { label: "Human mind & behaviour", primary: false },
   { label: "Technology & invention", primary: false },
+  { label: "Astronomy", note: "strongest interest", primary: true },
+  { label: "React", primary: false },
   { label: "History & architecture", primary: false },
-  { label: "Everyday mysteries", primary: false }
+  { label: "Everyday mysteries", primary: false },
+  { label: "SQL", primary: true },
+  { label: "Data Visualization", primary: false },
+  { label: "Data Analytics", primary: true },
 ];

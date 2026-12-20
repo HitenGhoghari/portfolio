@@ -261,7 +261,7 @@ export default function AstronomyJournal() {
           <article>
             <Waves size={19} aria-hidden="true" />
             <h3>Deep ocean</h3>
-            <p>Life in extreme environments and the parts of Earth we are still mapping.</p>
+            <p>Life in extreme environments and the parts of Earth we are still mapping 95% of ocean.</p>
           </article>
           <article>
             <Brain size={19} aria-hidden="true" />

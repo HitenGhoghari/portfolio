@@ -3,28 +3,28 @@ import { Telescope } from "lucide-react";
 
 const FIELD_NOTES = [
   {
-    id: "doppler",
+    id: "time_travel",
     number: "01",
-    shortLabel: "Doppler Beaming",
-    title: "Relativistic Doppler Beaming",
+    shortLabel: "Cosmic Time Travel",
+    title: "Looking Up Is Looking Back",
     summary:
-      "Notice how the left side of a spinning accretion disk glows brighter than the right: plasma orbiting toward the observer at relativistic speeds experiences Doppler beaming, concentrating its light forward."
+      "Because light takes time to travel across space, you never see the universe as it is right now. When you look at the night sky, you are actually seeing the Moon from 1.3 seconds ago, the Sun from 8 minutes ago, and distant stars as they looked thousands of years in the past."
   },
   {
-    id: "lensing",
+    id: "stardust",
     number: "02",
-    shortLabel: "Photon Sphere",
-    title: "Photon Sphere & Lensed Halo",
+    shortLabel: "Made of Stardust",
+    title: "You Are Literally the Universe",
     summary:
-      "Light from the far side of the accretion disk cannot travel in a straight line past an event horizon—gravity bends rays over and under the shadow, producing the upper and lower arches seen in Gargantua-style simulations."
+      "Almost every atom in your body—from the calcium in your bones to the iron in your blood—was forged inside the core of a dying star. Billions of years ago, ancient stars exploded and scattered these ingredients across space, eventually forming Earth and you."
   },
   {
-    id: "eht",
+    id: "speed",
     number: "03",
-    shortLabel: "EHT Imaging",
-    title: "From Equations to Direct Observation",
+    shortLabel: "High-Speed Passenger",
+    title: "Sitting Still at 828,000 km/h",
     summary:
-      "Using Earth-scale Very Long Baseline Interferometry, the Event Horizon Telescope collaboration turned century-old predictions of general relativity into direct radio images of M87* and Sagittarius A*."
+      "Even when you are resting on your couch, you are flying through the cosmos at mind-bending speeds. You are spinning with the Earth, orbiting the Sun at 107,000 km/h, and riding along as our entire solar system races around the Milky Way galaxy."
   }
 ];
 

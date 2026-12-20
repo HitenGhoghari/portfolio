@@ -1,6 +1,8 @@
-# EVENT HORIZON — Hiten Ghoghari
+# Hiten Ghoghari — DataVerse Portfolio
 
-Personal portfolio of **Hiten Ghoghari** (Developer | Data Analyst), combining cinematic astrophysics visual direction with data analytics case studies, software projects, an interactive skills constellation, live GitHub & NASA API explorers, and a recruiter-ready resume viewer.
+**Live Site:** [https://hitenghoghari.vercel.app/](https://hitenghoghari.vercel.app/)
+
+Personal portfolio of **Hiten Ghoghari** (Data Analyst | Developer), combining an astrophysics-inspired visual aesthetic with data analytics case studies, software projects, an interactive skills constellation, live GitHub & NASA API explorers, and a recruiter-ready resume viewer.
 
 ## Tech Stack
 - **Frontend:** React 18, Vite 6
@@ -24,10 +26,10 @@ npm install
 npm run dev
 ```
 
-## Production Build & SEO Generation
+## Production Build & Sitemap Generation
 ```bash
 npm run build
 npm run preview
 ```
 
-During production builds, `scripts/generate-sitemap.mjs` reads `SITE_URL` (or automatically falls back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` on Vercel) to generate `dist/sitemap.xml`, append the sitemap URL to `dist/robots.txt`, enrich `dist/llms.txt`, and inject absolute canonical, Open Graph, and JSON-LD URLs into `dist/index.html`.
+During production builds, `scripts/generate-sitemap.mjs` refreshes `dist/sitemap.xml` and `dist/robots.txt` for `https://hitenghoghari.vercel.app` (or a custom `SITE_URL` / `VERCEL_PROJECT_PRODUCTION_URL` if configured).

@@ -26,12 +26,12 @@ function matchRoute(currentPath) {
 
 function useRouteMeta(route) {
   useEffect(() => {
-    let title = "Hiten Ghoghari — Developer + Data Analyst | EVENT HORIZON";
+    let title = "Hiten Ghoghari — Data Analyst";
     let description =
-      "Hiten Ghoghari — Developer & Data Analyst. Explore data analytics and software case studies, interactive skills constellation, experience, and resume.";
+      "Hiten Ghoghari — Data Analyst & Developer. Explore data analytics and software case studies, interactive skills constellation, experience, and resume.";
 
     if (route.view === "resume") {
-      title = "Resume — Hiten Ghoghari | Developer + Data Analyst";
+      title = "Resume — Hiten Ghoghari";
       description =
         "Resume preview and PDF download for Hiten Ghoghari: BCA student, Backend Development Intern (CareerSahi EdTech), Python, Pandas, Statistics, React, and SQL.";
     } else if (route.view === "case-study") {
@@ -40,10 +40,10 @@ function useRouteMeta(route) {
         title = `${project.title} — Case Study | Hiten Ghoghari`;
         description = project.shortDescription;
       } else {
-        title = "Project Not Found | EVENT HORIZON";
+        title = "Project Not Found";
       }
     } else if (route.view === "not-found") {
-      title = "Page Not Found | EVENT HORIZON";
+      title = "Page Not Found";
     }
 
     document.title = title;
@@ -61,7 +61,7 @@ function useRouteMeta(route) {
         ? "/"
         : route.view === "resume"
           ? "/resume"
-          : route.view === "case-study" && route.slug
+          : route.view === "case-study" && PROJECTS.some((p) => p.slug === route.slug)
             ? `/projects/${route.slug}`
             : null;
 

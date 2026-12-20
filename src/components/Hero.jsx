@@ -186,7 +186,7 @@ export default function Hero() {
         <div className="hero-bottom">
           <div className="hero-identity-copy">
             <p className="hero-role">
-              Developer <span>|</span> Data Analyst
+              Data Analyst <span>|</span> Developer
             </p>
             <p className="hero-description">
               BCA student building software interfaces and turning messy datasets into clear, statistically grounded direction.

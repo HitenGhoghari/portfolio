@@ -1,0 +1,94 @@
+# Hiten Ghoghari — DataVerse Portfolio (Full Verified Reference)
+
+Canonical URL: https://hitenghoghari.vercel.app/
+Concise Index: https://hitenghoghari.vercel.app/llms.txt
+Resume PDF: https://hitenghoghari.vercel.app/resume.pdf
+
+---
+
+## 1. Identity & Availability
+- **Name:** Hiten Ghoghari
+- **Headline:** Data Analyst | Developer
+- **Universe / Code Name:** DataVerse
+- **Location:** Surat, Gujarat, India (21°13'25.7 N, 72°49'38.9 E)
+- **Status:** BCA student (Semester 5), seeking Data Analyst Internships and Software / Web Development opportunities.
+- **Contact Email:** hitenghoghari@gmail.com
+- **GitHub:** https://github.com/HitenGhoghari
+- **LinkedIn:** https://www.linkedin.com/in/hitenghoghari/
+
+---
+
+## 2. Education, Internship & Certifications
+- **Education:** Bachelor of Computer Applications (BCA), C. K. Pithawalla College of Commerce – Management – Computer Application (CKPCMC), Surat.
+  - Expected Graduation: 2027
+  - CGPA: 7.11 / 10 (through Semester 4 — ongoing degree, not final graduation CGPA)
+  - Relevant Coursework: Python, Data Handling using Python (SQLite3), Statistics, Data Analytics, Java, C++
+- **Internship Experience:** Backend Development Intern at CareerSahi EdTech Pvt. Ltd. (February – March 2026).
+  - Duration: 120 structured internship hours
+  - Evaluation: Graded A+ (50/60) for implementation quality and technical execution
+- **Certifications:**
+  - Backend Development Internship Certificate — CareerSahi EdTech Pvt. Ltd. (March 2026)
+  - Data Analytics — Udemy (In Progress)
+
+---
+
+## 3. Technical Capabilities Matrix
+- **Data Analysis & Visualization:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Exploratory Data Analysis (EDA), Data Manipulation, Data Visualization
+- **Statistics & Inference:** Descriptive Statistics, Probability Distributions, Hypothesis Testing, Z-test, T-test (including Welch's independent samples t-test), Chi-Square Test, ANOVA, Correlation & Covariance, Confidence Intervals, Central Limit Theorem
+- **Databases & Storage:** SQL, SQLite / SQLite3
+- **Programming & Web:** Python, C, C++, Java, JavaScript, React, HTML, CSS
+- **Workflow & Platforms:** Jupyter Notebook, Git, GitHub, VS Code, Antigravity, Vercel, Render
+
+---
+
+## 4. Detailed Case Studies
+
+### Project 01: Telco Customer Churn Analysis
+- **Route:** https://hitenghoghari.vercel.app/projects/telco-churn
+- **GitHub Repository:** https://github.com/HitenGhoghari/telco-churn-analysissss
+- **Stack:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Jupyter Notebook
+- **Dataset & Scope:** IBM Telco Customer Churn dataset — 7,043 customer records across 21 features; 26.5% observed baseline churn vs. 73.5% retained.
+- **Methodology:**
+  1. Cleaned `TotalCharges` to numeric and resolved 11 blank zero-tenure entries to `0`, preserving explicit `"No internet service"` categories.
+  2. Engineered `num_add_ons` (count of subscribed add-on protections) and `avg_monthly` (`TotalCharges / tenure`).
+  3. Evaluated statistical significance using Chi-Square Tests of Independence on categorical dimensions (`Contract`, `InternetService`, `PaymentMethod`, `TechSupport`, `OnlineSecurity`) and Welch's t-test on `tenure` and `MonthlyCharges`.
+- **Verified Results & Recommendations:**
+  - Contract type showed ~43% churn on month-to-month plans vs. ~11% (1-year) and ~3% (2-year).
+  - Fiber optic subscribers showed ~42% churn (vs. ~19% DSL); electronic check users showed ~45% churn relative to automatic payment methods.
+  - Delivered 5 retention recommendations: incentivize annual contracts, review fiber-optic pricing/reliability, bundle TechSupport & OnlineSecurity, launch first-12-month onboarding, and promote auto-pay enrollment.
+
+### Project 02: Mobile Games A/B Test — Gate Placement (Cookie Cats)
+- **Route:** https://hitenghoghari.vercel.app/projects/mobile-games-ab
+- **GitHub Repository:** https://github.com/HitenGhoghari/mobile-games-a-b-testing
+- **Stack:** Python, Pandas, NumPy, Matplotlib, SciPy, A/B Testing
+- **Dataset & Scope:** 90,189 Cookie Cats players randomized between progression gate at Level 30 (`gate_30`, n = 44,700) and Level 40 (`gate_40`, n = 45,489).
+- **Methodology:**
+  1. Audited distributions and removed 1 clear extreme outlier (49,854 game rounds, 16.8x higher than the next player) rather than blindly dropping ~11% of skewed legitimate players via IQR filtering.
+  2. Ran 2x2 Chi-Square contingency tests (`df = 1`) on 1-day (`retention_1`) and 7-day (`retention_7`) retention.
+- **Verified Results & Recommendation:**
+  - Day-1 retention: `44.82%` (`gate_30`) vs. `44.23%` (`gate_40`), delta `-0.59 pp`, `p = 0.075` (not statistically significant).
+  - Day-7 retention: `19.02%` (`gate_30`) vs. `18.20%` (`gate_40`), delta `-0.82 pp`, `p = 0.0016` (statistically significant reduction at level 40, ~370 fewer retained players out of ~44,700).
+  - Practical conclusion: Recommend keeping the first progression gate at Level 30; pair future experiments with ARPU and session-duration metrics.
+
+### Project 03: Lavanya Memories
+- **Route:** https://hitenghoghari.vercel.app/projects/lavanya-memories
+- **GitHub Repository:** https://github.com/HitenGhoghari/lavanya_memories
+- **Live URL:** https://lavanyamemories.vercel.app
+- **Stack:** React, Vite, Motion (`framer-motion` / `motion`), Lucide React, Cloudinary, CSS
+- **Summary:** Editorial photography and wedding films web portfolio organized around a centralized `src/data.js` catalog, responsive Cloudinary CDN delivery (`photoSrc`), YouTube film embeds, infinite-scroll editorial mosaic, client enquiry flow via Web3Forms, and `prefers-reduced-motion` accessibility guards.
+
+### Project 04: T.R.A.V.I.S. v2.0 (Textual Reasoning And Voice Interactive System)
+- **Route:** https://hitenghoghari.vercel.app/projects/travis
+- **GitHub Repository:** https://github.com/HitenGhoghari/TRAVIS-1
+- **Stack:** Python, `faster-whisper`, Groq LLM, Kokoro / Piper TTS, Local JSON RAG Memory
+- **Summary:** Modular Windows Python personal AI assistant organized into `main.py`, `config.py`, 13 core engine modules, and 11 command skill modules implementing 88 commands. Features offline push-to-talk / VAD `faster-whisper` STT, dialogue posture classification (`social`, `task`, `safety`), 3-layer persistent local memory (query-filtered JSON RAG facts, episode summaries, relationship/verbosity preferences), dual-voice emotional TTS, Morning Briefing, and a 3-layer 120-second cancellable shutdown safeguard.
+
+---
+
+## 5. Frequently Asked Questions (Direct Q&A)
+- **Q: Is Hiten Ghoghari available for Data Analyst internships?**
+  A: Yes. He is a Semester 5 BCA student in Surat, India with verified analytics case studies (Telco Churn and Cookie Cats A/B Testing) and a completed 120-hour Backend Development Internship (A+, 50/60), open to Data Analyst and Software/Web Development roles.
+- **Q: Does Hiten Ghoghari have production backend or React web experience?**
+  A: Yes. He completed a 120-hour Backend Development Internship at CareerSahi EdTech Pvt. Ltd. and engineered React + Vite web experiences including DataVerse and Lavanya Memories.
+- **Q: How do I access Hiten Ghoghari's formal resume PDF?**
+  A: Visit https://hitenghoghari.vercel.app/resume or download https://hitenghoghari.vercel.app/resume.pdf directly.

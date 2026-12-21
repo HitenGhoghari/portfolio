@@ -1,7 +1,7 @@
 # Hiten Ghoghari — Portfolio
 
 > Data Analyst | Developer · BCA student (Semester 5) · Surat, India
-> Site name: **DataVerse** · Code name: **Event Horizon**
+> Site name: **Hiten Ghoghari** · Code name: **DataVerse**
 
 **Live site:** https://hitenghoghari.vercel.app/
 
@@ -11,13 +11,9 @@
 
 A personal portfolio with a space and astronomy theme. It shows data analytics case studies, software projects, a skills map, a live GitHub panel, a NASA image journal, and a resume viewer. The goal is simple: a recruiter should find the projects, the resume, and the contact details quickly.
 
-<!--
-SCREENSHOTS (add before sharing the repo):
-1. Take 3 screenshots: home page, a case study page, the resume page.
-2. Save them in docs/ (for example docs/home.png).
-3. Replace this comment with:
-   ![Home page](docs/home.png)
--->
+![Home page](public/images/home.png)
+![Case Study page](public/images/case_study.png)
+![Resume page](public/images/resume.png)
 
 ---
 

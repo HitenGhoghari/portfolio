@@ -18,7 +18,7 @@ export default function Footer({ currentPath, onNavigate }) {
       >
         HG<span>.</span>
       </a>
-      <span>EVENT HORIZON · PERSONAL UNIVERSE</span>
+      <span>DATAVERSE · PERSONAL UNIVERSE</span>
       <span>
         © {new Date().getFullYear()} {PROFILE.name.toUpperCase()}
       </span>

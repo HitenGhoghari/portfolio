@@ -26,19 +26,30 @@ function matchRoute(currentPath) {
 
 function useRouteMeta(route) {
   useEffect(() => {
+    const project =
+      route.view === "case-study"
+        ? PROJECTS.find((p) => p.slug === route.slug)
+        : null;
+    const isNotFound =
+      route.view === "not-found" || (route.view === "case-study" && !project);
+
     let title = "Hiten Ghoghari — Data Analyst";
     let description =
-      "Hiten Ghoghari — Data Analyst & Developer. Explore data analytics and software case studies, interactive skills constellation, experience, and resume.";
+      "Hiten Ghoghari — Data Analyst & Developer. Explore data analytics and software projects, experience, skills, and resume.";
+    let ogType = "website";
+    let imagePath = "/og-home-v1.jpg";
 
     if (route.view === "resume") {
       title = "Resume — Hiten Ghoghari";
       description =
         "Resume preview and PDF download for Hiten Ghoghari: BCA student, Backend Development Intern (CareerSahi EdTech), Python, Pandas, Statistics, React, and SQL.";
+      ogType = "profile";
     } else if (route.view === "case-study") {
-      const project = PROJECTS.find((p) => p.slug === route.slug);
       if (project) {
         title = `${project.title} — Case Study | Hiten Ghoghari`;
         description = project.shortDescription;
+        ogType = "article";
+        if (project.charts?.[0]?.src) imagePath = project.charts[0].src;
       } else {
         title = "Project Not Found";
       }
@@ -47,32 +58,42 @@ function useRouteMeta(route) {
     }
 
     document.title = title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", description);
+    const setMeta = (selector, attr, value) => {
+      const el = document.querySelector(selector);
+      if (el && value) el.setAttribute(attr, value);
+    };
 
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", title);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute("content", description);
+    setMeta('meta[name="description"]', "content", description);
+    setMeta(
+      'meta[name="robots"]',
+      "content",
+      isNotFound ? "noindex, follow" : "index, follow, max-image-preview:large"
+    );
+    setMeta('meta[property="og:type"]', "content", ogType);
+    setMeta('meta[property="og:title"]', "content", title);
+    setMeta('meta[property="og:description"]', "content", description);
+    setMeta('meta[name="twitter:title"]', "content", title);
+    setMeta('meta[name="twitter:description"]', "content", description);
 
     const normalizedRoute =
       route.view === "home"
         ? "/"
         : route.view === "resume"
           ? "/resume"
-          : route.view === "case-study" && PROJECTS.some((p) => p.slug === route.slug)
-            ? `/projects/${route.slug}`
+          : project
+            ? `/projects/${project.slug}`
             : null;
 
-    if (normalizedRoute) {
-      const canonical = document.querySelector('link[rel="canonical"]');
-      if (canonical) {
-        const origin = new URL(canonical.getAttribute("href")).origin;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      const origin = new URL(canonical.getAttribute("href")).origin;
+      setMeta('meta[property="og:image"]', "content", `${origin}${imagePath}`);
+      setMeta('meta[name="twitter:image"]', "content", `${origin}${imagePath}`);
+      if (normalizedRoute) {
         const pageUrl = `${origin}${normalizedRoute}`;
         canonical.setAttribute("href", pageUrl);
-        const ogUrl = document.querySelector('meta[property="og:url"]');
-        if (ogUrl) ogUrl.setAttribute("content", pageUrl);
+        setMeta('meta[property="og:url"]', "content", pageUrl);
+        setMeta('meta[name="twitter:url"]', "content", pageUrl);
       }
     }
   }, [route.view, route.slug]);

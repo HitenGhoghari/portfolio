@@ -17,7 +17,7 @@ function CommandPalette({ open, onClose, currentPath, onNavigate }) {
 
   const commands = useMemo(
     () => [
-      { label: "Home", detail: "Return to the Event Horizon hero", href: `${homePrefix}#top`, keywords: "home start top hero" },
+      { label: "Home", detail: "Return to the DATAVERSE hero", href: `${homePrefix}#top`, keywords: "home start top hero" },
       { label: "About me", detail: "Background and curiosity", href: `${homePrefix}#about`, keywords: "about profile story observer" },
       { label: "Skills constellation", detail: "Interactive technologies & statistics map", href: `${homePrefix}#skills`, keywords: "skills tools technology constellation python pandas numpy scipy sql react javascript statistics" },
       { label: "Selected projects", detail: "Case studies across analytics & builds", href: `${homePrefix}#projects`, keywords: "projects portfolio work case studies" },
@@ -320,12 +320,12 @@ export default function Header({ currentPath, onNavigate }) {
           className="brand"
           href={homePrefix ? "/#top" : "#top"}
           onClick={(e) => handleLinkClick(e, homePrefix ? "/#top" : "#top")}
-          aria-label="Hiten Ghoghari — Event Horizon home"
+          aria-label="Hiten Ghoghari — DATAVERSE home"
         >
           <span className="brand-mark">
             HG<span>.</span>
           </span>
-          <span className="brand-caption">EVENT HORIZON</span>
+          <span className="brand-caption">DATAVERSE</span>
         </a>
 
         <nav

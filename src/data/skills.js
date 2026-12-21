@@ -66,10 +66,10 @@ export const SKILL_SECTORS = [
     summary: "Building structured software, responsive web interfaces, and modular backend/assistant systems.",
     nodes: [
       { id: "python-eng", label: "Python", x: 11, y: 70, role: "Modular CLI/voice applications & backend logic", usedIn: "T.R.A.V.I.S. & Analytics" },
-      { id: "javascript", label: "JavaScript", x: 26, y: 70, role: "Interactive client applications & state logic", usedIn: "EVENT HORIZON, Lavanya Memories" },
-      { id: "react", label: "React", x: 43, y: 71, role: "Component architecture & interactive UI", usedIn: "EVENT HORIZON, Lavanya Memories" },
+      { id: "javascript", label: "JavaScript", x: 26, y: 70, role: "Interactive client applications & state logic", usedIn: "DATAVERSE, Lavanya Memories" },
+      { id: "react", label: "React", x: 43, y: 71, role: "Component architecture & interactive UI", usedIn: "DATAVERSE, Lavanya Memories" },
       { id: "html", label: "HTML", x: 24, y: 80, role: "Semantic, accessible document structure", usedIn: "Web Projects" },
-      { id: "css", label: "CSS", x: 41, y: 82, role: "Responsive layouts, tokens & typography", usedIn: "EVENT HORIZON, Lavanya Memories" },
+      { id: "css", label: "CSS", x: 41, y: 82, role: "Responsive layouts, tokens & typography", usedIn: "DATAVERSE, Lavanya Memories" },
       { id: "c", label: "C", x: 9, y: 80, role: "Foundational systems programming & memory concepts", usedIn: "BCA Coursework" },
       { id: "cpp", label: "C++", x: 17, y: 89, role: "Object-oriented programming & problem solving", usedIn: "BCA Coursework" },
       { id: "java", label: "Java", x: 33, y: 90, role: "Object-oriented application foundations", usedIn: "BCA Coursework" }

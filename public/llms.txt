@@ -6,6 +6,8 @@
 - **Name:** Hiten Ghoghari
 - **Role:** Data Analyst | Developer
 - **Website:** https://hitenghoghari.vercel.app/
+- **Full AI Knowledge Base:** https://hitenghoghari.vercel.app/llms-full.txt
+- **Sitemap:** https://hitenghoghari.vercel.app/sitemap.xml
 - **Location:** Surat, Gujarat, India
 - **Email:** hitenghoghari@gmail.com
 - **GitHub:** https://github.com/HitenGhoghari
@@ -30,8 +32,8 @@ Data Analyst Intern candidate and BCA student (Semester 5) focused on data analy
 ## Routes & Content
 - [Portfolio Home](https://hitenghoghari.vercel.app/): Overview, Skills Constellation, Featured Case Studies, GitHub Observatory, Astronomy Journal, Education & Experience timeline, and Contact.
 - [Resume](https://hitenghoghari.vercel.app/resume): Responsive HiDPI PDF preview (`resume.pdf` download + zoom controls) and interactive Visual summary.
-- [Project 01 — Telco Customer Churn Analysis](https://hitenghoghari.vercel.app/projects/telco-churn): Exploratory analysis & Chi-square / Welch's t-tests on 7,000+ customer records (26.5% churn rate, 5 data-driven retention recommendations). Repo: https://github.com/HitenGhoghari/telco-churn-analysissss
-- [Project 02 — Mobile Games A/B Test](https://hitenghoghari.vercel.app/projects/mobile-games-ab): Experimental evaluation of 90,000+ Cookie Cats players comparing level 30 vs. level 40 gate placement (−0.82 pp 7-day retention delta, p = 0.0016, recommending level 30). Repo: https://github.com/HitenGhoghari/mobile-games-a-b-testing
+- [Project 01 — Telco Customer Churn Analysis](https://hitenghoghari.vercel.app/projects/telco-churn): Exploratory analysis & Chi-square / Welch's t-tests on 7,043 customer records (26.5% churn rate, 5 data-driven retention recommendations). Repo: https://github.com/HitenGhoghari/telco-churn-analysissss
+- [Project 02 — Mobile Games A/B Test](https://hitenghoghari.vercel.app/projects/mobile-games-ab): Experimental evaluation of 90,189 Cookie Cats players comparing level 30 vs. level 40 gate placement (−0.82 pp 7-day retention delta, p = 0.0016, recommending level 30). Repo: https://github.com/HitenGhoghari/mobile-games-a-b-testing
 - [Project 03 — Lavanya Memories](https://hitenghoghari.vercel.app/projects/lavanya-memories): Editorial photography and wedding films web portfolio built with React, Vite, Cloudinary, and Motion. Repo: https://github.com/HitenGhoghari/lavanya_memories · Live: https://lavanyamemories.vercel.app
 - [Project 04 — T.R.A.V.I.S.](https://hitenghoghari.vercel.app/projects/travis): Modular Python voice assistant (v2.0) featuring offline faster-whisper STT, Kokoro/Piper TTS, Groq LLM routing, 3-layer local memory, and 88 command skills across 11 modules. Repo: https://github.com/HitenGhoghari/TRAVIS-1
 - **Additional Python Projects:** Typing web, TryOn, Weather App, Password Generator, To-Do List — GitHub: https://github.com/HitenGhoghari
